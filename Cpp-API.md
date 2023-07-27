@@ -6,19 +6,19 @@
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[p2p::PeerID](Classes/structp2p_1_1PeerID.md)** <br>Alias equating a [PeerID]() and a string.  |
-| class | **[p2p::Key](Classes/classp2p_1_1Key.md)** <br>Represents a P2P cryptographic private key.  |
-| struct | **[p2p::Topic](Classes/structp2p_1_1Topic.md)** <br>Represents a P2P topic.  |
-| class | **[p2p::Network](Classes/classp2p_1_1Network.md)** <br>Represents the P2P network.  |
-| struct | **[p2p::Message](Classes/structp2p_1_1Message.md)** <br>Represents a P2P message.  |
+| struct | **[p2p::PeerID](#p2ppeerid)** <br>Alias equating a [PeerID]() and a string.  |
+| class | **[p2p::Key](#p2pkey)** <br>Represents a P2P cryptographic private key.  |
+| struct | **[p2p::Topic](#p2ptopic)** <br>Represents a P2P topic.  |
+| class | **[p2p::Network](#p2pnetwork)** <br>Represents the P2P network.  |
+| struct | **[p2p::Message](#p2pmessage)** <br>Represents a P2P message.  |
 
 ### Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| constexpr bool | **[do_not_initialize](Namespaces/namespacep2p.md#variable-do-not-initialize)** <br>Constant to indicate that initialization should not be performed automatically.  |
-| constexpr std::string_view | **[default_listen_address](Namespaces/namespacep2p.md#variable-default-listen-address)** <br>Default listen address used for network initialization.  |
-| constexpr std::string_view | **[default_discovery_topic](Namespaces/namespacep2p.md#variable-default-discovery-topic)** <br>Default discovery topic used for network initialization.  |
+| constexpr bool | **[do_not_initialize](#variable-do_not_initialize)** <br>Constant to indicate that initialization should not be performed automatically.  |
+| constexpr std::string_view | **[default_listen_address](#variable-default-listen-address)** <br>Default listen address used for network initialization.  |
+| constexpr std::string_view | **[default_discovery_topic](#variable-default-discovery-topic)** <br>Default discovery topic used for network initialization.  |
 
 
 
@@ -63,18 +63,18 @@ Inherits from std::string
 
 |                | Name           |
 | -------------- | -------------- |
-| using std::string_view | **[view](Classes/structp2p_1_1PeerID.md#using-view)**  |
+| using std::string_view | **[view](#using-view)**  |
 
 ### Public Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| | **[PeerID](Classes/structp2p_1_1PeerID.md#function-peerid)**(const std::string & o) |
-| | **[PeerID](Classes/structp2p_1_1PeerID.md#function-peerid)**(std::string && o) |
-| | **[PeerID](Classes/structp2p_1_1PeerID.md#function-peerid)**(const [PeerID](Classes/structp2p_1_1PeerID.md) & ) =default |
-| | **[PeerID](Classes/structp2p_1_1PeerID.md#function-peerid)**([PeerID](Classes/structp2p_1_1PeerID.md) && ) =default |
-| [PeerID](Classes/structp2p_1_1PeerID.md) & | **[operator=](Classes/structp2p_1_1PeerID.md#function-operator=)**(const [PeerID](Classes/structp2p_1_1PeerID.md) & ) =default |
-| [PeerID](Classes/structp2p_1_1PeerID.md) & | **[operator=](Classes/structp2p_1_1PeerID.md#function-operator=)**([PeerID](Classes/structp2p_1_1PeerID.md) && ) =default |
+| | **[PeerID](#function-peerid)**(const std::string & o) |
+| | **[PeerID](#function-peerid)**(std::string && o) |
+| | **[PeerID](#function-peerid)**(const [PeerID](#p2ppeerid) & ) =default |
+| | **[PeerID](#function-peerid)**([PeerID](#p2ppeerid) && ) =default |
+| [PeerID](#p2ppeerid) & | **[operator=](#function-operator=)**(const [PeerID](#p2ppeerid) & ) =default |
+| [PeerID](#p2ppeerid) & | **[operator=](#function-operator=)**([PeerID](#p2ppeerid) && ) =default |
 
 ### Public Types Documentation
 
@@ -154,18 +154,18 @@ Represents a P2P cryptographic private key.
 
 |                | Name           |
 | -------------- | -------------- |
-| | **[Key](Classes/classp2p_1_1Key.md#function-key)**() =default<br>Default constructor.  |
-| | **[Key](Classes/classp2p_1_1Key.md#function-key)**([P2PKey](Classes/structP2PKey.md) && o)<br>Move constructor.  |
-| | **[Key](Classes/classp2p_1_1Key.md#function-key)**(const [Key](Classes/classp2p_1_1Key.md) & ) =default<br>Copy constructor.  |
-| | **[Key](Classes/classp2p_1_1Key.md#function-key)**([Key](Classes/classp2p_1_1Key.md) && ) =default<br>Move constructor.  |
-| [Key](Classes/classp2p_1_1Key.md) & | **[operator=](Classes/classp2p_1_1Key.md#function-operator=)**([P2PKey](Classes/structP2PKey.md) && o)<br>Move assignment operator.  |
-| [Key](Classes/classp2p_1_1Key.md) & | **[operator=](Classes/classp2p_1_1Key.md#function-operator=)**(const [Key](Classes/classp2p_1_1Key.md) & ) =default<br>Copy assignment operator.  |
-| [Key](Classes/classp2p_1_1Key.md) & | **[operator=](Classes/classp2p_1_1Key.md#function-operator=)**([Key](Classes/classp2p_1_1Key.md) && ) =default<br>Move assignment operator.  |
-| | **[operator P2PKey](Classes/classp2p_1_1Key.md#function-operator-p2pkey)**()<br>Conversion operator to [P2PKey](Classes/structP2PKey.md).  |
-| | **[operator P2PKey](Classes/classp2p_1_1Key.md#function-operator-p2pkey)**() const<br>Conversion operator to [P2PKey](Classes/structP2PKey.md) (const version).  |
-| std::ostream & | **[save](Classes/classp2p_1_1Key.md#function-save)**(std::ostream & out) const<br>Saves the [Key](Classes/classp2p_1_1Key.md) object to an output stream.  |
-| std::istream & | **[load](Classes/classp2p_1_1Key.md#function-load)**(std::istream & in)<br>Loads the [Key](Classes/classp2p_1_1Key.md) object from an input stream.  |
-| [Key](Classes/classp2p_1_1Key.md) | **[generate](Classes/classp2p_1_1Key.md#function-generate)**()<br>Generates a new P2P key.  |
+| | **[Key](#function-key)**() =default<br>Default constructor.  |
+| | **[Key](#function-key)**([P2PKey](Classes/structP2PKey.md) && o)<br>Move constructor.  |
+| | **[Key](#function-key)**(const [Key](#p2pkey) & ) =default<br>Copy constructor.  |
+| | **[Key](#function-key)**([Key](#p2pkey) && ) =default<br>Move constructor.  |
+| [Key](#p2pkey) & | **[operator=](#function-operator=)**([P2PKey](Classes/structP2PKey.md) && o)<br>Move assignment operator.  |
+| [Key](#p2pkey) & | **[operator=](#function-operator=)**(const [Key](#p2pkey) & ) =default<br>Copy assignment operator.  |
+| [Key](#p2pkey) & | **[operator=](#function-operator=)**([Key](#p2pkey) && ) =default<br>Move assignment operator.  |
+| | **[operator P2PKey](#function-operator-p2pkey)**()<br>Conversion operator to [P2PKey](Classes/structP2PKey.md).  |
+| | **[operator P2PKey](#function-operator-p2pkey)**() const<br>Conversion operator to [P2PKey](Classes/structP2PKey.md) (const version).  |
+| std::ostream & | **[save](#function-save)**(std::ostream & out) const<br>Saves the [Key](#p2pkey) object to an output stream.  |
+| std::istream & | **[load](#function-load)**(std::istream & in)<br>Loads the [Key](#p2pkey) object from an input stream.  |
+| [Key](#p2pkey) | **[generate](#function-generate)**()<br>Generates a new P2P key.  |
 
 ### Public Functions Documentation
 
@@ -189,7 +189,7 @@ Move constructor.
 
 **Parameters**: 
 
-  * **o** The [Key](Classes/classp2p_1_1Key.md) object to move from. 
+  * **o** The [Key](#p2pkey) object to move from. 
 
 
 #### function Key
@@ -204,7 +204,7 @@ Copy constructor.
 
 **Parameters**: 
 
-  * **o** The [Key](Classes/classp2p_1_1Key.md) object to copy from. 
+  * **o** The [Key](#p2pkey) object to copy from. 
 
 
 #### function Key
@@ -219,7 +219,7 @@ Move constructor.
 
 **Parameters**: 
 
-  * **o** The [Key](Classes/classp2p_1_1Key.md) object to move from. 
+  * **o** The [Key](#p2pkey) object to move from. 
 
 
 #### function operator=
@@ -234,10 +234,10 @@ Move assignment operator.
 
 **Parameters**: 
 
-  * **o** The [Key](Classes/classp2p_1_1Key.md) object to move from. 
+  * **o** The [Key](#p2pkey) object to move from. 
 
 
-**Return**: Reference to the assigned [Key](Classes/classp2p_1_1Key.md) object. 
+**Return**: Reference to the assigned [Key](#p2pkey) object. 
 
 #### function operator=
 
@@ -251,10 +251,10 @@ Copy assignment operator.
 
 **Parameters**: 
 
-  * **o** The [Key](Classes/classp2p_1_1Key.md) object to copy from. 
+  * **o** The [Key](#p2pkey) object to copy from. 
 
 
-**Return**: Reference to the assigned [Key](Classes/classp2p_1_1Key.md) object. 
+**Return**: Reference to the assigned [Key](#p2pkey) object. 
 
 #### function operator=
 
@@ -268,10 +268,10 @@ Move assignment operator.
 
 **Parameters**: 
 
-  * **o** The [Key](Classes/classp2p_1_1Key.md) object to move from. 
+  * **o** The [Key](#p2pkey) object to move from. 
 
 
-**Return**: Reference to the assigned [Key](Classes/classp2p_1_1Key.md) object. 
+**Return**: Reference to the assigned [Key](#p2pkey) object. 
 
 #### function operator P2PKey
 
@@ -301,7 +301,7 @@ inline std::ostream & save(
 ) const
 ```
 
-Saves the [Key](Classes/classp2p_1_1Key.md) object to an output stream. 
+Saves the [Key](#p2pkey) object to an output stream. 
 
 **Parameters**: 
 
@@ -318,7 +318,7 @@ inline std::istream & load(
 )
 ```
 
-Loads the [Key](Classes/classp2p_1_1Key.md) object from an input stream. 
+Loads the [Key](#p2pkey) object from an input stream. 
 
 **Parameters**: 
 
@@ -335,7 +335,7 @@ static inline Key generate()
 
 Generates a new P2P key. 
 
-**Return**: The generated [Key](Classes/classp2p_1_1Key.md) object. 
+**Return**: The generated [Key](#p2pkey) object. 
 
 
 ## p2p::Topic
@@ -351,17 +351,17 @@ Represents a P2P topic.
 
 |                | Name           |
 | -------------- | -------------- |
-| [Topic](Classes/structp2p_1_1Topic.md) | **[find](Classes/structp2p_1_1Topic.md#function-find)**(std::string_view name)<br>Finds a topic by name.  |
-| bool | **[valid](Classes/structp2p_1_1Topic.md#function-valid)**() const<br>Checks if the [Topic](Classes/structp2p_1_1Topic.md) object is valid.  |
-| | **[operator bool](Classes/structp2p_1_1Topic.md#function-operator-bool)**() const |
-| std::string | **[name](Classes/structp2p_1_1Topic.md#function-name)**() const<br>Gets the name of the topic.  |
-| bool | **[leave](Classes/structp2p_1_1Topic.md#function-leave)**()<br>Leaves the topic.  |
+| [Topic](#p2ptopic) | **[find](#function-find)**(std::string_view name)<br>Finds a topic by name.  |
+| bool | **[valid](#function-valid)**() const<br>Checks if the [Topic](#p2ptopic) object is valid.  |
+| | **[operator bool](#function-operator-bool)**() const |
+| std::string | **[name](#function-name)**() const<br>Gets the name of the topic.  |
+| bool | **[leave](#function-leave)**()<br>Leaves the topic.  |
 
 ### Public Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| P2PTopic | **[id](Classes/structp2p_1_1Topic.md#variable-id)**  |
+| P2PTopic | **[id](#variable-id)**  |
 
 ### Public Functions Documentation
 
@@ -380,7 +380,7 @@ Finds a topic by name.
   * **name** The name of the topic to find. 
 
 
-**Return**: The [Topic](Classes/structp2p_1_1Topic.md) object representing the found topic. 
+**Return**: The [Topic](#p2ptopic) object representing the found topic. 
 
 #### function valid
 
@@ -388,7 +388,7 @@ Finds a topic by name.
 inline bool valid() const
 ```
 
-Checks if the [Topic](Classes/structp2p_1_1Topic.md) object is valid. 
+Checks if the [Topic](#p2ptopic) object is valid. 
 
 **Return**: True if the topic is valid, false otherwise. 
 
@@ -440,45 +440,45 @@ Represents the P2P network.
 
 |                | Name           |
 | -------------- | -------------- |
-| [Network](Classes/classp2p_1_1Network.md) & | **[get_singleton](Classes/classp2p_1_1Network.md#function-get-singleton)**()<br>Gets the singleton instance of the [Network](Classes/classp2p_1_1Network.md) class.  |
-| | **[Network](Classes/classp2p_1_1Network.md#function-network)**(std::string_view listenAddress =default_listen_address, std::string_view discoveryTopic =default_discovery_topic, const [Key](Classes/classp2p_1_1Key.md) & identityKey ={}, delegate_function< void()> do_on_connected =nullptr, std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60), bool verbose =false) =default<br>Constructor that initializes the P2P network connection.  |
-| | **[Network](Classes/classp2p_1_1Network.md#function-network)**(bool dontInit)<br>Constructor for not automatically initializing the network.  |
-| | **[~Network](Classes/classp2p_1_1Network.md#function-~network)**()<br>Destructor.  |
-| | **[Network](Classes/classp2p_1_1Network.md#function-network)**(const [Network](Classes/classp2p_1_1Network.md) & ) =delete<br>Copy constructor (deleted).  |
-| | **[Network](Classes/classp2p_1_1Network.md#function-network)**([Network](Classes/classp2p_1_1Network.md) && ) =delete<br>Move constructor (deleted).  |
-| void | **[initialize](Classes/classp2p_1_1Network.md#function-initialize)**(std::string_view listenAddress =default_listen_address, std::string_view discoveryTopic =default_discovery_topic, const [Key](Classes/classp2p_1_1Key.md) & identityKey ={}, std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60), bool verbose =false) =default<br>Initializes the P2P network connection.  |
-| void | **[shutdown](Classes/classp2p_1_1Network.md#function-shutdown)**()<br>Shuts down the network connection.  |
-| [PeerID](Classes/structp2p_1_1PeerID.md) | **[local_id](Classes/classp2p_1_1Network.md#function-local-id)**() const<br>Gets the local hashed ID for the P2P network.  |
-| [Topic](Classes/structp2p_1_1Topic.md) | **[subscribe_to_topic](Classes/classp2p_1_1Network.md#function-subscribe-to-topic)**(std::string_view name)<br>Subscribes to a topic with the provided name.  |
-| bool | **[broadcast_message](Classes/classp2p_1_1Network.md#function-broadcast-message)**(std::string_view message, [Topic](Classes/structp2p_1_1Topic.md) topic) const<br>Broadcasts a message to a topic.  |
-| bool | **[broadcast_message](Classes/classp2p_1_1Network.md#function-broadcast-message)**(std::string_view message) const<br>Broadcasts a message to the default topic.  |
-| bool | **[broadcast_message](Classes/classp2p_1_1Network.md#function-broadcast-message)**(std::span< std::byte > message, [Topic](Classes/structp2p_1_1Topic.md) topic) const<br>Broadcasts a byte-span message to a topic.  |
-| bool | **[broadcast_message](Classes/classp2p_1_1Network.md#function-broadcast-message)**(std::span< std::byte > message) const<br>Broadcasts a byte-span message to the default topic.  |
+| [Network](#p2pnetwork) & | **[get_singleton](#function-get-singleton)**()<br>Gets the singleton instance of the [Network](#p2pnetwork) class.  |
+| | **[Network](#function-network)**(std::string_view listenAddress =default_listen_address, std::string_view discoveryTopic =default_discovery_topic, const [Key](#p2pkey) & identityKey ={}, delegate_function< void()> do_on_connected =nullptr, std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60), bool verbose =false) =default<br>Constructor that initializes the P2P network connection.  |
+| | **[Network](#function-network)**(bool dontInit)<br>Constructor for not automatically initializing the network.  |
+| | **[~Network](#function-~network)**()<br>Destructor.  |
+| | **[Network](#function-network)**(const [Network](#p2pnetwork) & ) =delete<br>Copy constructor (deleted).  |
+| | **[Network](#function-network)**([Network](#p2pnetwork) && ) =delete<br>Move constructor (deleted).  |
+| void | **[initialize](#function-initialize)**(std::string_view listenAddress =default_listen_address, std::string_view discoveryTopic =default_discovery_topic, const [Key](#p2pkey) & identityKey ={}, std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60), bool verbose =false) =default<br>Initializes the P2P network connection.  |
+| void | **[shutdown](#function-shutdown)**()<br>Shuts down the network connection.  |
+| [PeerID](#p2ppeerid) | **[local_id](#function-local-id)**() const<br>Gets the local hashed ID for the P2P network.  |
+| [Topic](#p2ptopic) | **[subscribe_to_topic](#function-subscribe-to-topic)**(std::string_view name)<br>Subscribes to a topic with the provided name.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::string_view message, [Topic](#p2ptopic) topic) const<br>Broadcasts a message to a topic.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::string_view message) const<br>Broadcasts a message to the default topic.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::span< std::byte > message, [Topic](#p2ptopic) topic) const<br>Broadcasts a byte-span message to a topic.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::span< std::byte > message) const<br>Broadcasts a byte-span message to the default topic.  |
 
 ### Protected Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[override_message_callback](Classes/classp2p_1_1Network.md#function-override-message-callback)**(P2PMsgCallback callback)<br>Overrides the message callback with the provided function pointer.  |
-| void | **[override_peer_connected_callback](Classes/classp2p_1_1Network.md#function-override-peer-connected-callback)**(P2PPeerCallback callback)<br>Overrides the peer connected callback with the provided function pointer.  |
-| void | **[override_peer_disconnected_callback](Classes/classp2p_1_1Network.md#function-override-peer-disconnected-callback)**(P2PPeerCallback callback)<br>Overrides the peer disconnected callback with the provided function pointer.  |
-| void | **[override_topic_subscribed_callback](Classes/classp2p_1_1Network.md#function-override-topic-subscribed-callback)**(P2PTopicCallback callback)<br>Overrides the topic subscribed callback with the provided function pointer.  |
-| void | **[override_topic_unsubscribed_callback](Classes/classp2p_1_1Network.md#function-override-topic-unsubscribed-callback)**(P2PTopicCallback callback)<br>Overrides the topic unsubscribed callback with the provided function pointer.  |
-| void | **[override_connected_callback](Classes/classp2p_1_1Network.md#function-override-connected-callback)**(P2PVoidCallback callback)<br>Overrides the connected callback with the provided function pointer.  |
-| void | **[override_disconnected_callback](Classes/classp2p_1_1Network.md#function-override-disconnected-callback)**(P2PVoidCallback callback)<br>Overrides the disconnected callback with the provided function pointer.  |
+| void | **[override_message_callback](#function-override-message-callback)**(P2PMsgCallback callback)<br>Overrides the message callback with the provided function pointer.  |
+| void | **[override_peer_connected_callback](#function-override-peer-connected-callback)**(P2PPeerCallback callback)<br>Overrides the peer connected callback with the provided function pointer.  |
+| void | **[override_peer_disconnected_callback](#function-override-peer-disconnected-callback)**(P2PPeerCallback callback)<br>Overrides the peer disconnected callback with the provided function pointer.  |
+| void | **[override_topic_subscribed_callback](#function-override-topic-subscribed-callback)**(P2PTopicCallback callback)<br>Overrides the topic subscribed callback with the provided function pointer.  |
+| void | **[override_topic_unsubscribed_callback](#function-override-topic-unsubscribed-callback)**(P2PTopicCallback callback)<br>Overrides the topic unsubscribed callback with the provided function pointer.  |
+| void | **[override_connected_callback](#function-override-connected-callback)**(P2PVoidCallback callback)<br>Overrides the connected callback with the provided function pointer.  |
+| void | **[override_disconnected_callback](#function-override-disconnected-callback)**(P2PVoidCallback callback)<br>Overrides the disconnected callback with the provided function pointer.  |
 
 ### Public Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [Topic](Classes/structp2p_1_1Topic.md) | **[defaultTopic](Classes/classp2p_1_1Network.md#variable-defaulttopic)** <br>the default topic that the network originally joined  |
-| delegate< void(struct [Message](Classes/structp2p_1_1Message.md) &)> | **[on_message](Classes/classp2p_1_1Network.md#variable-on-message)**  |
-| delegate< void(PeerID::view)> | **[on_peer_connected](Classes/classp2p_1_1Network.md#variable-on-peer-connected)**  |
-| delegate< void(PeerID::view)> | **[on_peer_disconnected](Classes/classp2p_1_1Network.md#variable-on-peer-disconnected)**  |
-| delegate< void([Topic](Classes/structp2p_1_1Topic.md))> | **[on_topic_subscribed](Classes/classp2p_1_1Network.md#variable-on-topic-subscribed)**  |
-| delegate< void([Topic](Classes/structp2p_1_1Topic.md))> | **[on_topic_unsubscribed](Classes/classp2p_1_1Network.md#variable-on-topic-unsubscribed)**  |
-| delegate< void()> | **[on_connected](Classes/classp2p_1_1Network.md#variable-on-connected)**  |
-| delegate< void()> | **[on_disconnected](Classes/classp2p_1_1Network.md#variable-on-disconnected)**  |
+| [Topic](#p2ptopic) | **[defaultTopic](#variable-defaulttopic)** <br>the default topic that the network originally joined  |
+| delegate< void(struct [Message](#p2pmessage) &)> | **[on_message](#variable-on-message)**  |
+| delegate< void(PeerID::view)> | **[on_peer_connected](#variable-on-peer-connected)**  |
+| delegate< void(PeerID::view)> | **[on_peer_disconnected](#variable-on-peer-disconnected)**  |
+| delegate< void([Topic](#p2ptopic))> | **[on_topic_subscribed](#variable-on-topic-subscribed)**  |
+| delegate< void([Topic](#p2ptopic))> | **[on_topic_unsubscribed](#variable-on-topic-unsubscribed)**  |
+| delegate< void()> | **[on_connected](#variable-on-connected)**  |
+| delegate< void()> | **[on_disconnected](#variable-on-disconnected)**  |
 
 ### Public Functions Documentation
 
@@ -488,7 +488,7 @@ Represents the P2P network.
 static inline Network & get_singleton()
 ```
 
-Gets the singleton instance of the [Network](Classes/classp2p_1_1Network.md) class. 
+Gets the singleton instance of the [Network](#p2pnetwork) class. 
 
 **Return**: The singleton instance. 
 
@@ -616,7 +616,7 @@ Subscribes to a topic with the provided name.
   * **name** The name of the topic to subscribe to. 
 
 
-**Return**: The [Topic](Classes/structp2p_1_1Topic.md) object representing the subscribed topic. 
+**Return**: The [Topic](#p2ptopic) object representing the subscribed topic. 
 
 #### function broadcast_message
 
@@ -632,7 +632,7 @@ Broadcasts a message to a topic.
 **Parameters**: 
 
   * **message** The message to broadcast. 
-  * **topic** The [Topic](Classes/structp2p_1_1Topic.md) object representing the target topic. 
+  * **topic** The [Topic](#p2ptopic) object representing the target topic. 
 
 
 **Return**: True if the message was successfully broadcasted, false otherwise. 
@@ -668,7 +668,7 @@ Broadcasts a byte-span message to a topic.
 **Parameters**: 
 
   * **message** The byte-span message to broadcast. 
-  * **topic** The [Topic](Classes/structp2p_1_1Topic.md) object representing the target topic. 
+  * **topic** The [Topic](#p2ptopic) object representing the target topic. 
 
 
 **Return**: True if the message was successfully broadcasted, false otherwise. 
@@ -870,10 +870,10 @@ Inherits from [P2PMessage](Classes/structP2PMessage.md)
 
 |                | Name           |
 | -------------- | -------------- |
-| PeerID::view | **[sender](Classes/structp2p_1_1Message.md#function-sender)**()<br>Gets the sender of the message.  |
-| std::string_view | **[data_string](Classes/structp2p_1_1Message.md#function-data-string)**()<br>Gets the message data as a string view.  |
-| std::span< std::byte > | **[data](Classes/structp2p_1_1Message.md#function-data)**()<br>Gets the message data as a byte span.  |
-| bool | **[is_local](Classes/structp2p_1_1Message.md#function-is-local)**()<br>Checks if the message was sent by the local node.  |
+| PeerID::view | **[sender](#function-sender)**()<br>Gets the sender of the message.  |
+| std::string_view | **[data_string](#function-data-string)**()<br>Gets the message data as a string view.  |
+| std::span< std::byte > | **[data](#function-data)**()<br>Gets the message data as a byte span.  |
+| bool | **[is_local](#function-is-local)**()<br>Checks if the message was sent by the local node.  |
 
 ### Additional inherited members
 
