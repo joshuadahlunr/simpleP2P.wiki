@@ -1,14 +1,8 @@
 # src/simplep2p.hpp
 
+## p2p Namespace
 
-
-## Namespaces
-
-| Name           |
-| -------------- |
-| **[p2p](Namespaces/namespacep2p.md)**  |
-
-## Classes
+### Classes
 
 |                | Name           |
 | -------------- | -------------- |
@@ -17,9 +11,6 @@
 | struct | **[p2p::Topic](Classes/structp2p_1_1Topic.md)** <br>Represents a P2P topic.  |
 | class | **[p2p::Network](Classes/classp2p_1_1Network.md)** <br>Represents the P2P network.  |
 | struct | **[p2p::Message](Classes/structp2p_1_1Message.md)** <br>Represents a P2P message.  |
-
-
-## p2p Namespace
 
 ### Attributes
 
