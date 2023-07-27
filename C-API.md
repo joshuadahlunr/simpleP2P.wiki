@@ -85,6 +85,236 @@ typedef bool(* P2PPeerCallback) (char *);
 typedef bool(* P2PTopicCallback) (P2PTopic);
 ```
 
+### P2PInitializationArguments
+
+
+
+Structure representing the initialization arguments for P2P networking.  [More...](#detailed-description)
+
+
+`#include <simplep2p.h>`
+
+#### Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| const char * | **[listenAddress](Classes/structP2PInitializationArguments.md#variable-listenaddress)** <br>The listen address.  |
+| long long | **[listenAddressSize](Classes/structP2PInitializationArguments.md#variable-listenaddresssize)** <br>The size of the listen address.  |
+| const char * | **[discoveryTopic](Classes/structP2PInitializationArguments.md#variable-discoverytopic)** <br>The discovery topic.  |
+| long long | **[discoveryTopicSize](Classes/structP2PInitializationArguments.md#variable-discoverytopicsize)** <br>The size of the discovery topic.  |
+| [P2PKey](Classes/structP2PKey.md) | **[identity](Classes/structP2PInitializationArguments.md#variable-identity)** <br>The P2P key identity.  |
+| double | **[connectionTimeout](Classes/structP2PInitializationArguments.md#variable-connectiontimeout)** <br>The time in seconds to try connecting before giving up.  |
+| bool | **[verbose](Classes/structP2PInitializationArguments.md#variable-verbose)** <br>The verbose flag.  |
+
+#### Detailed Description
+
+```cpp
+struct P2PInitializationArguments;
+```
+
+Structure representing the initialization arguments for P2P networking. 
+
+This structure holds the initialization arguments for P2P networking, including the listen address, listen address size, discovery topic, discovery topic size, P2P key identity, and verbose flag. 
+
+#### Public Attributes Documentation
+
+##### variable listenAddress
+
+```cpp
+const char * listenAddress;
+```
+
+The listen address. 
+
+##### variable listenAddressSize
+
+```cpp
+long long listenAddressSize;
+```
+
+The size of the listen address. 
+
+##### variable discoveryTopic
+
+```cpp
+const char * discoveryTopic;
+```
+
+The discovery topic. 
+
+##### variable discoveryTopicSize
+
+```cpp
+long long discoveryTopicSize;
+```
+
+The size of the discovery topic. 
+
+##### variable identity
+
+```cpp
+P2PKey identity;
+```
+
+The P2P key identity. 
+
+##### variable connectionTimeout
+
+```cpp
+double connectionTimeout;
+```
+
+The time in seconds to try connecting before giving up. 
+
+##### variable verbose
+
+```cpp
+bool verbose;
+```
+
+The verbose flag. 
+
+### P2PKey
+
+
+
+Structure representing a P2P cryptopgraphic private key.  [More...](#detailed-description)
+
+
+`#include <simplep2p.h>`
+
+#### Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| char * | **[data](Classes/structP2PKey.md#variable-data)**  |
+| int | **[size](Classes/structP2PKey.md#variable-size)**  |
+
+#### Detailed Description
+
+```cpp
+struct P2PKey;
+```
+
+Structure representing a P2P cryptopgraphic private key. 
+
+This structure holds the data and size of a P2P private key used for identification. 
+
+#### Public Attributes Documentation
+
+##### variable data
+
+```cpp
+char * data;
+```
+
+
+##### variable size
+
+```cpp
+int size;
+```
+
+### P2PMessage
+
+
+
+Structure representing a P2P message.  [More...](#detailed-description)
+
+
+`#include <simplep2p.h>`
+
+Inherited by [p2p::Message](Classes/structp2p_1_1Message.md)
+
+#### Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| char * | **[from](Classes/structP2PMessage.md#variable-from)** <br>???  |
+| char * | **[data](Classes/structP2PMessage.md#variable-data)** <br>The content of the message.  |
+| char * | **[seqno](Classes/structP2PMessage.md#variable-seqno)** <br>The sequence number of the message.  |
+| char * | **[topic](Classes/structP2PMessage.md#variable-topic)** <br>The topic of the message.  |
+| char * | **[signature](Classes/structP2PMessage.md#variable-signature)** <br>???  |
+| char * | **[key](Classes/structP2PMessage.md#variable-key)** <br>The key of the message.  |
+| char * | **[id](Classes/structP2PMessage.md#variable-id)** <br>The ID of the message.  |
+| char * | **[received_from](Classes/structP2PMessage.md#variable-received-from)** <br>The sender of the message.  |
+
+#### Detailed Description
+
+```cpp
+struct P2PMessage;
+```
+
+Structure representing a P2P message. 
+
+This structure holds the fields of a P2P message, including 'from', 'data', 'seqno', 'topic', 'signature', 'key', 'id', and 'received_from'. 
+
+#### Public Attributes Documentation
+
+##### variable from
+
+```cpp
+char * from;
+```
+
+??? 
+
+##### variable data
+
+```cpp
+char * data;
+```
+
+The content of the message. 
+
+##### variable seqno
+
+```cpp
+char * seqno;
+```
+
+The sequence number of the message. 
+
+##### variable topic
+
+```cpp
+char * topic;
+```
+
+The topic of the message. 
+
+##### variable signature
+
+```cpp
+char * signature;
+```
+
+??? 
+
+##### variable key
+
+```cpp
+char * key;
+```
+
+##The key of the message. 
+
+### variable id
+
+```cpp
+char * id;
+```
+
+The ID of the message. 
+
+##### variable received_from
+
+```cpp
+char * received_from;
+```
+
+The sender of the message. 
+
 
 
 ## Functions Documentation
