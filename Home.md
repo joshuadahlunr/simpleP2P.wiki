@@ -2,7 +2,8 @@ Welcome to the simpleP2P wiki!
 
 Check out the [C](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API) or [C++](https://github.com/joshuadahlunr/simpleP2P/wiki/Cpp-API) API documentations!
 
-This is the minimal code needed to get a working chat application working with the C++ API: ```cpp
+This is the minimal code needed to get a working chat application working with the C++ API: 
+```cpp
 #include <iostream>
 #include <argparse/argparse.hpp>
 
