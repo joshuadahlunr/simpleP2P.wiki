@@ -1,451 +1,611 @@
+# src/simplep2p.hpp
 
-# src/simplep2p.h
+## p2p Namespace
 
-
-
-## Classes
-
-|                | Name           |
-| -------------- | -------------- |
-| struct | **[P2PMessage](#p2pmessage)** <br>Structure representing a P2P message.  |
-| struct | **[P2PKey](#p2pkey)** <br>Structure representing a P2P cryptopgraphic private key.  |
-| struct | **[P2PInitializationArguments](#p2pinitializationarguments)** <br>Structure representing the initialization arguments for P2P networking.  |
-
-## Types
+### Classes
 
 |                | Name           |
 | -------------- | -------------- |
-| typedef int | **[P2PTopic](#typedef-p2ptopic)** <br>Alias for the P2P topic.  |
-| typedef bool(*)(P2PMessage *) | **[P2PMsgCallback](#typedef-p2pmsgcallback)**  |
-| typedef bool(*)() | **[P2PVoidCallback](#typedef-p2pvoidcallback)**  |
-| typedef bool(*)(char *) | **[P2PPeerCallback](#typedef-p2ppeercallback)**  |
-| typedef bool(*)(P2PTopic) | **[P2PTopicCallback](#typedef-p2ptopiccallback)**  |
+| struct | **[p2p::PeerID](#p2ppeerid)** <br>Alias equating a [PeerID]() and a string.  |
+| class | **[p2p::Key](#p2pkey)** <br>Represents a P2P cryptographic private key.  |
+| struct | **[p2p::Topic](#p2ptopic)** <br>Represents a P2P topic.  |
+| class | **[p2p::Network](#p2pnetwork)** <br>Represents the P2P network.  |
+| struct | **[p2p::Message](#p2pmessage)** <br>Represents a P2P message.  |
 
-## Functions
-
-|                | Name           |
-| -------------- | -------------- |
-| [P2PKey](#p2pkey) | **[p2p_generate_key](#function-p2p_generate_key)**()<br>Generates a P2P key.  |
-| [P2PKey](#p2pkey) | **[p2p_null_key](#function-p2p_null_key)**()<br>Returns a null P2P key.  |
-| [P2PInitializationArguments](#p2pinitializationarguments) | **[p2p_default_initialize_args](#function-p2p_default_initialize_args)**()<br>Returns the default initialization arguments for P2P network.  |
-| [P2PInitializationArguments](#p2pinitializationarguments) | **[p2p_initialize_args_from_strings](#function-p2p_initialize_args_from_strings)**(const char * listenAddress, const char * discoveryTopic, [P2PKey](#p2pkey) identity, double connectionTimeout, bool verbose)<br>Returns the initialization arguments for P2P network based on provided strings.  |
-| P2PTopic | **[p2p_initialize](#function-p2p_initialize)**([P2PInitializationArguments](#p2pinitializationarguments) args)<br>Initializes P2P network with the provided arguments.  |
-| void | **[p2p_shutdown](#function-p2p_shutdown)**()<br>Shuts down P2P network.  |
-| char * | **[p2p_local_id](#function-p2p_local_id)**()<br>Returns the local hashed ID for P2P network.  |
-| P2PTopic | **[p2p_subscribe_to_topic](#function-p2p_subscribe_to_topic)**(const char * name)<br>Subscribes to a topic with the provided name.  |
-| P2PTopic | **[p2p_subscribe_to_topicn](#function-p2p_subscribe_to_topicn)**(const char * name, int nameSize)<br>Subscribes to a topic with the provided name limiting the string's size.  |
-| P2PTopic | **[p2p_find_topic](#function-p2p_find_topic)**(const char * name)<br>Finds a topic with the provided name.  |
-| P2PTopic | **[p2p_find_topicn](#function-p2p_find_topicn)**(const char * name, int nameSize)<br>Finds a topic with the provided name limiting the string's size.  |
-| char * | **[p2p_topic_name](#function-p2p_topic_name)**(P2PTopic topicID)<br>Returns the name of the specified P2P topic.  |
-| bool | **[p2p_leave_topic](#function-p2p_leave_topic)**(P2PTopic id)<br>Leaves the specified P2P topic.  |
-| bool | **[p2p_broadcast_message](#function-p2p_broadcast_message)**(const char * message, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message.  |
-| bool | **[p2p_broadcast_messagen](#function-p2p_broadcast_messagen)**(const char * message, int messageSize, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message limited to size.  |
-| void | **[p2p_set_message_callback](#function-p2p_set_message_callback)**(P2PMsgCallback callback)<br>Sets the message callback function for P2P network.  |
-| void | **[p2p_set_peer_connected_callback](#function-p2p_set_peer_connected_callback)**(P2PPeerCallback callback)<br>Sets the peer connected callback function for P2P network.  |
-| void | **[p2p_set_peer_disconnected_callback](#function-p2p_set_peer_disconnected_callback)**(P2PPeerCallback callback)<br>Sets the peer disconnected callback function for P2P network.  |
-| void | **[p2p_set_topic_subscribed_callback](#function-p2p_set_topic_subscribed_callback)**(P2PTopicCallback callback)<br>Sets the topic subscribed callback function for P2P network.  |
-| void | **[p2p_set_topic_unsubscribed_callback](#function-p2p_set_topic_unsubscribed_callback)**(P2PTopicCallback callback)<br>Sets the topic unsubscribed callback function for P2P network.  |
-| void | **[p2p_set_connected_callback](#function-p2p_set_connected_callback)**(P2PVoidCallback callback)<br>Sets the connected callback function for P2P network.  |
-| void | **[p2p_set_disconnected_callback](#function-p2p_set_disconnected_callback)**(P2PVoidCallback callback)<br>Sets the disconnected callback function for P2P network.  |
-
-## Types Documentation
-
-### typedef P2PTopic
-
-```cpp
-P2PTopic;
-```
-
-Alias for the P2P topic. 
-
-### typedef P2PMsgCallback
-
-```cpp
-typedef bool(* P2PMsgCallback) (P2PMessage *);
-```
-
-
-### typedef P2PVoidCallback
-
-```cpp
-typedef bool(* P2PVoidCallback) ();
-```
-
-
-### typedef P2PPeerCallback
-
-```cpp
-typedef bool(* P2PPeerCallback) (char *);
-```
-
-
-### typedef P2PTopicCallback
-
-```cpp
-typedef bool(* P2PTopicCallback) (P2PTopic);
-```
-
-### P2PMessage
-
-
-
-Structure representing a P2P message.  [More...](#detailed-description)
-
-
-
-
-Inherited by [p2p::Message](Classes/structp2p_1_1Message.md)
-
-#### Public Attributes
+### Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| char * | **[from](#variable-from)** <br>???  |
-| char * | **[data](#variable-data)** <br>The content of the message.  |
-| char * | **[seqno](#variable-seqno)** <br>The sequence number of the message.  |
-| char * | **[topic](#variable-topic)** <br>The topic of the message.  |
-| char * | **[signature](#variable-signature)** <br>???  |
-| char * | **[key](#variable-key)** <br>The key of the message.  |
-| char * | **[id](#variable-id)** <br>The ID of the message.  |
-| char * | **[received_from](#variable-received-from)** <br>The sender of the message.  |
+| constexpr bool | **[do_not_initialize](#variable-do_not_initialize)** <br>Constant to indicate that initialization should not be performed automatically.  |
+| constexpr std::string_view | **[default_listen_address](#variable-default-listen-address)** <br>Default listen address used for network initialization.  |
+| constexpr std::string_view | **[default_discovery_topic](#variable-default-discovery-topic)** <br>Default discovery topic used for network initialization.  |
 
-#### Detailed Description
 
-```cpp
-struct P2PMessage;
-```
 
-Structure representing a P2P message. 
+### Attributes Documentation
 
-This structure holds the fields of a P2P message, including 'from', 'data', 'seqno', 'topic', 'signature', 'key', 'id', and 'received_from'. 
-
-#### Public Attributes Documentation
-
-##### variable from
+#### variable do_not_initialize
 
 ```cpp
-char * from;
+constexpr bool do_not_initialize = false;
 ```
 
-??? 
+Constant to indicate that initialization should not be performed automatically. 
 
-##### variable data
+#### variable default_listen_address
 
 ```cpp
-char * data;
+constexpr std::string_view default_listen_address = "/ip4/0.0.0.0/udp/0/quic-v1";
 ```
 
-The content of the message. 
+Default listen address used for network initialization. 
 
-##### variable seqno
+#### variable default_discovery_topic
 
 ```cpp
-char * seqno;
+constexpr std::string_view default_discovery_topic = "simpleP2P";
 ```
 
-The sequence number of the message. 
+Default discovery topic used for network initialization. 
 
-##### variable topic
+## p2p::PeerID
 
-```cpp
-char * topic;
-```
 
-The topic of the message. 
 
-##### variable signature
-
-```cpp
-char * signature;
-```
-
-??? 
-
-##### variable key
-
-```cpp
-char * key;
-```
-
-##The key of the message. 
-
-##### variable id
-
-```cpp
-char * id;
-```
-
-The ID of the message. 
-
-##### variable received_from
-
-```cpp
-char * received_from;
-```
-
-The sender of the message. 
+Alias equating a [PeerID]() and a string. 
 
 
 
 
-### P2PKey
+Inherits from std::string
 
-
-
-Structure representing a P2P cryptopgraphic private key.  [More...](#detailed-description)
-
-
-
-
-#### Public Attributes
+### Public Types
 
 |                | Name           |
 | -------------- | -------------- |
-| char * | **[data](#variable-data)**  |
-| int | **[size](#variable-size)**  |
+| using std::string_view | **[view](#using-view)**  |
 
-#### Detailed Description
-
-```cpp
-struct P2PKey;
-```
-
-Structure representing a P2P cryptopgraphic private key. 
-
-This structure holds the data and size of a P2P private key used for identification. 
-
-#### Public Attributes Documentation
-
-##### variable data
-
-```cpp
-char * data;
-```
-
-
-##### variable size
-
-```cpp
-int size;
-```
-
-
-
-
-
-
-### P2PInitializationArguments
-
-
-
-Structure representing the initialization arguments for P2P networking.  [More...](#detailed-description)
-
-
-
-
-#### Public Attributes
+### Public Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[listenAddress](#variable-listenaddress)** <br>The listen address.  |
-| long long | **[listenAddressSize](#variable-listenaddresssize)** <br>The size of the listen address.  |
-| const char * | **[discoveryTopic](#variable-discoverytopic)** <br>The discovery topic.  |
-| long long | **[discoveryTopicSize](#variable-discoverytopicsize)** <br>The size of the discovery topic.  |
-| [P2PKey](#p2pkey) | **[identity](#variable-identity)** <br>The P2P key identity.  |
-| double | **[connectionTimeout](#variable-connectiontimeout)** <br>The time in seconds to try connecting before giving up.  |
-| bool | **[verbose](#variable-verbose)** <br>The verbose flag.  |
+| | **[PeerID](#function-peerid)**(const std::string & o) |
+| | **[PeerID](#function-peerid)**(std::string && o) |
+| | **[PeerID](#function-peerid)**(const [PeerID](#p2ppeerid) & ) =default |
+| | **[PeerID](#function-peerid)**([PeerID](#p2ppeerid) && ) =default |
+| [PeerID](#p2ppeerid) & | **[operator=](#function-operator=)**(const [PeerID](#p2ppeerid) & ) =default |
+| [PeerID](#p2ppeerid) & | **[operator=](#function-operator=)**([PeerID](#p2ppeerid) && ) =default |
 
-#### Detailed Description
+### Public Types Documentation
+
+#### using view
 
 ```cpp
-struct P2PInitializationArguments;
+using p2p::PeerID::view =  std::string_view;
 ```
 
-Structure representing the initialization arguments for P2P networking. 
 
-This structure holds the initialization arguments for P2P networking, including the listen address, listen address size, discovery topic, discovery topic size, P2P key identity, and verbose flag. 
+### Public Functions Documentation
 
-#### Public Attributes Documentation
-
-##### variable listenAddress
+#### function PeerID
 
 ```cpp
-const char * listenAddress;
-```
-
-The listen address. 
-
-##### variable listenAddressSize
-
-```cpp
-long long listenAddressSize;
-```
-
-The size of the listen address. 
-
-##### variable discoveryTopic
-
-```cpp
-const char * discoveryTopic;
-```
-
-The discovery topic. 
-
-##### variable discoveryTopicSize
-
-```cpp
-long long discoveryTopicSize;
-```
-
-The size of the discovery topic. 
-
-##### variable identity
-
-```cpp
-P2PKey identity;
-```
-
-The P2P key identity. 
-
-##### variable connectionTimeout
-
-```cpp
-double connectionTimeout;
-```
-
-The time in seconds to try connecting before giving up. 
-
-##### variable verbose
-
-```cpp
-bool verbose;
-```
-
-The verbose flag. 
-
-
-## Functions Documentation
-
-### function p2p_generate_key
-
-```cpp
-P2PKey p2p_generate_key()
-```
-
-Generates a P2P key. 
-
-**Return**: The generated P2P key. 
-
-**Note**: the data pointer is heap allocated and needs to be freed by the caller 
-
-This function generates a P2P key by calling the corresponding Go function and returns the generated key.
-
-
-### function p2p_null_key
-
-```cpp
-P2PKey p2p_null_key()
-```
-
-Returns a null P2P key. 
-
-**Return**: The null P2P key. 
-
-This function returns a null P2P key with data set to NULL and size set to 0.
-
-
-### function p2p_default_initialize_args
-
-```cpp
-P2PInitializationArguments p2p_default_initialize_args()
-```
-
-Returns the default initialization arguments for P2P network. 
-
-**Return**: The default initialization arguments. 
-
-This function returns the default initialization arguments for P2P network.
-
-
-### function p2p_initialize_args_from_strings
-
-```cpp
-P2PInitializationArguments p2p_initialize_args_from_strings(
-    const char * listenAddress,
-    const char * discoveryTopic,
-    P2PKey identity,
-    double connectionTimeout,
-    bool verbose
+inline PeerID(
+    const std::string & o
 )
 ```
 
-Returns the initialization arguments for P2P network based on provided strings. 
 
-**Parameters**: 
-
-  * **listenAddress** The listen address string. 
-  * **discoveryTopic** The discovery topic string. 
-  * **identity** The P2P key identity. 
-  * **connectionTimeout** The time (in seconds) to wait for a connection before giving up. 
-  * **verbose** The verbose flag. 
-
-
-**Return**: The initialization arguments. 
-
-This function returns the initialization arguments for P2P network based on provided strings.
-
-
-### function p2p_initialize
+#### function PeerID
 
 ```cpp
-P2PTopic p2p_initialize(
-    P2PInitializationArguments args
+inline PeerID(
+    std::string && o
 )
 ```
 
-Initializes P2P network with the provided arguments. 
+
+#### function PeerID
+
+```cpp
+PeerID(
+    const PeerID & 
+) =default
+```
+
+
+#### function PeerID
+
+```cpp
+PeerID(
+    PeerID && 
+) =default
+```
+
+
+#### function operator=
+
+```cpp
+PeerID & operator=(
+    const PeerID & 
+) =default
+```
+
+
+#### function operator=
+
+```cpp
+PeerID & operator=(
+    PeerID && 
+) =default
+```
+
+
+## p2p::Key
+
+
+
+Represents a P2P cryptographic private key. 
+
+
+
+
+### Public Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| | **[Key](#function-key)**() =default<br>Default constructor.  |
+| | **[Key](#function-key)**([P2PKey](Classes/structP2PKey.md) && o)<br>Move constructor.  |
+| | **[Key](#function-key)**(const [Key](#p2pkey) & ) =default<br>Copy constructor.  |
+| | **[Key](#function-key)**([Key](#p2pkey) && ) =default<br>Move constructor.  |
+| [Key](#p2pkey) & | **[operator=](#function-operator=)**([P2PKey](Classes/structP2PKey.md) && o)<br>Move assignment operator.  |
+| [Key](#p2pkey) & | **[operator=](#function-operator=)**(const [Key](#p2pkey) & ) =default<br>Copy assignment operator.  |
+| [Key](#p2pkey) & | **[operator=](#function-operator=)**([Key](#p2pkey) && ) =default<br>Move assignment operator.  |
+| | **[operator P2PKey](#function-operator-p2pkey)**()<br>Conversion operator to [P2PKey](Classes/structP2PKey.md).  |
+| | **[operator P2PKey](#function-operator-p2pkey)**() const<br>Conversion operator to [P2PKey](Classes/structP2PKey.md) (const version).  |
+| std::ostream & | **[save](#function-save)**(std::ostream & out) const<br>Saves the [Key](#p2pkey) object to an output stream.  |
+| std::istream & | **[load](#function-load)**(std::istream & in)<br>Loads the [Key](#p2pkey) object from an input stream.  |
+| [Key](#p2pkey) | **[generate](#function-generate)**()<br>Generates a new P2P key.  |
+
+### Public Functions Documentation
+
+#### function Key
+
+```cpp
+Key() =default
+```
+
+Default constructor. 
+
+#### function Key
+
+```cpp
+inline Key(
+    P2PKey && o
+)
+```
+
+Move constructor. 
 
 **Parameters**: 
 
-  * **args** The initialization arguments. 
+  * **o** The [Key](#p2pkey) object to move from. 
 
 
-**Return**: The initial P2P Topic ID. 
-
-This function initializes P2P network with the provided arguments by calling the corresponding Go function.
-
-
-### function p2p_shutdown
+#### function Key
 
 ```cpp
-void p2p_shutdown()
+Key(
+    const Key & 
+) =default
 ```
 
-Shuts down P2P network. 
+Copy constructor. 
 
-This function shuts down P2P network by calling the corresponding Go function. 
+**Parameters**: 
+
+  * **o** The [Key](#p2pkey) object to copy from. 
 
 
-### function p2p_local_id
+#### function Key
 
 ```cpp
-char * p2p_local_id()
+Key(
+    Key && 
+) =default
 ```
 
-Returns the local hashed ID for P2P network. 
+Move constructor. 
+
+**Parameters**: 
+
+  * **o** The [Key](#p2pkey) object to move from. 
+
+
+#### function operator=
+
+```cpp
+inline Key & operator=(
+    P2PKey && o
+)
+```
+
+Move assignment operator. 
+
+**Parameters**: 
+
+  * **o** The [Key](#p2pkey) object to move from. 
+
+
+**Return**: Reference to the assigned [Key](#p2pkey) object. 
+
+#### function operator=
+
+```cpp
+Key & operator=(
+    const Key & 
+) =default
+```
+
+Copy assignment operator. 
+
+**Parameters**: 
+
+  * **o** The [Key](#p2pkey) object to copy from. 
+
+
+**Return**: Reference to the assigned [Key](#p2pkey) object. 
+
+#### function operator=
+
+```cpp
+Key & operator=(
+    Key && 
+) =default
+```
+
+Move assignment operator. 
+
+**Parameters**: 
+
+  * **o** The [Key](#p2pkey) object to move from. 
+
+
+**Return**: Reference to the assigned [Key](#p2pkey) object. 
+
+#### function operator P2PKey
+
+```cpp
+inline operator P2PKey()
+```
+
+Conversion operator to [P2PKey](Classes/structP2PKey.md). 
+
+**Return**: The underlying [P2PKey](Classes/structP2PKey.md) structure. 
+
+#### function operator P2PKey
+
+```cpp
+inline operator P2PKey() const
+```
+
+Conversion operator to [P2PKey](Classes/structP2PKey.md) (const version). 
+
+**Return**: The underlying [P2PKey](Classes/structP2PKey.md) structure. 
+
+#### function save
+
+```cpp
+inline std::ostream & save(
+    std::ostream & out
+) const
+```
+
+Saves the [Key](#p2pkey) object to an output stream. 
+
+**Parameters**: 
+
+  * **out** The output stream to save to. 
+
+
+**Return**: Reference to the output stream. 
+
+#### function load
+
+```cpp
+inline std::istream & load(
+    std::istream & in
+)
+```
+
+Loads the [Key](#p2pkey) object from an input stream. 
+
+**Parameters**: 
+
+  * **in** The input stream to load from. 
+
+
+**Return**: Reference to the input stream. 
+
+#### function generate
+
+```cpp
+static inline Key generate()
+```
+
+Generates a new P2P key. 
+
+**Return**: The generated [Key](#p2pkey) object. 
+
+
+## p2p::Topic
+
+
+
+Represents a P2P topic. 
+
+
+
+
+### Public Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| [Topic](#p2ptopic) | **[find](#function-find)**(std::string_view name)<br>Finds a topic by name.  |
+| bool | **[valid](#function-valid)**() const<br>Checks if the [Topic](#p2ptopic) object is valid.  |
+| | **[operator bool](#function-operator-bool)**() const |
+| std::string | **[name](#function-name)**() const<br>Gets the name of the topic.  |
+| bool | **[leave](#function-leave)**()<br>Leaves the topic.  |
+
+### Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| P2PTopic | **[id](#variable-id)**  |
+
+### Public Functions Documentation
+
+#### function find
+
+```cpp
+static inline Topic find(
+    std::string_view name
+)
+```
+
+Finds a topic by name. 
+
+**Parameters**: 
+
+  * **name** The name of the topic to find. 
+
+
+**Return**: The [Topic](#p2ptopic) object representing the found topic. 
+
+#### function valid
+
+```cpp
+inline bool valid() const
+```
+
+Checks if the [Topic](#p2ptopic) object is valid. 
+
+**Return**: True if the topic is valid, false otherwise. 
+
+#### function operator bool
+
+```cpp
+inline operator bool() const
+```
+
+
+#### function name
+
+```cpp
+inline std::string name() const
+```
+
+Gets the name of the topic. 
+
+**Return**: The name of the topic. 
+
+#### function leave
+
+```cpp
+inline bool leave()
+```
+
+Leaves the topic. 
+
+**Return**: True if successfully left the topic, false otherwise. 
+
+### Public Attributes Documentation
+
+#### variable id
+
+```cpp
+P2PTopic id;
+```
+
+## p2p::Network
+
+
+
+Represents the P2P network. 
+
+
+
+
+### Public Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| [Network](#p2pnetwork) & | **[get_singleton](#function-get-singleton)**()<br>Gets the singleton instance of the [Network](#p2pnetwork) class.  |
+| | **[Network](#function-network)**(std::string_view listenAddress =default_listen_address, std::string_view discoveryTopic =default_discovery_topic, const [Key](#p2pkey) & identityKey ={}, delegate_function< void()> do_on_connected =nullptr, std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60), bool verbose =false) =default<br>Constructor that initializes the P2P network connection.  |
+| | **[Network](#function-network)**(bool dontInit)<br>Constructor for not automatically initializing the network.  |
+| | **[~Network](#function-~network)**()<br>Destructor.  |
+| | **[Network](#function-network)**(const [Network](#p2pnetwork) & ) =delete<br>Copy constructor (deleted).  |
+| | **[Network](#function-network)**([Network](#p2pnetwork) && ) =delete<br>Move constructor (deleted).  |
+| void | **[initialize](#function-initialize)**(std::string_view listenAddress =default_listen_address, std::string_view discoveryTopic =default_discovery_topic, const [Key](#p2pkey) & identityKey ={}, std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60), bool verbose =false) =default<br>Initializes the P2P network connection.  |
+| void | **[shutdown](#function-shutdown)**()<br>Shuts down the network connection.  |
+| [PeerID](#p2ppeerid) | **[local_id](#function-local-id)**() const<br>Gets the local hashed ID for the P2P network.  |
+| [Topic](#p2ptopic) | **[subscribe_to_topic](#function-subscribe-to-topic)**(std::string_view name)<br>Subscribes to a topic with the provided name.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::string_view message, [Topic](#p2ptopic) topic) const<br>Broadcasts a message to a topic.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::string_view message) const<br>Broadcasts a message to the default topic.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::span< std::byte > message, [Topic](#p2ptopic) topic) const<br>Broadcasts a byte-span message to a topic.  |
+| bool | **[broadcast_message](#function-broadcast-message)**(std::span< std::byte > message) const<br>Broadcasts a byte-span message to the default topic.  |
+
+### Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| [Topic](#p2ptopic) | **[defaultTopic](#variable-defaulttopic)** <br>the default topic that the network originally joined  |
+| delegate< void(struct [Message](#p2pmessage) &)> | **[on_message](#variable-on-message)**  |
+| delegate< void(PeerID::view)> | **[on_peer_connected](#variable-on-peer-connected)**  |
+| delegate< void(PeerID::view)> | **[on_peer_disconnected](#variable-on-peer-disconnected)**  |
+| delegate< void([Topic](#p2ptopic))> | **[on_topic_subscribed](#variable-on-topic-subscribed)**  |
+| delegate< void([Topic](#p2ptopic))> | **[on_topic_unsubscribed](#variable-on-topic-unsubscribed)**  |
+| delegate< void()> | **[on_connected](#variable-on-connected)**  |
+| delegate< void()> | **[on_disconnected](#variable-on-disconnected)**  |
+
+### Protected Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| void | **[override_message_callback](#function-override-message-callback)**(P2PMsgCallback callback)<br>Overrides the message callback with the provided function pointer.  |
+| void | **[override_peer_connected_callback](#function-override-peer-connected-callback)**(P2PPeerCallback callback)<br>Overrides the peer connected callback with the provided function pointer.  |
+| void | **[override_peer_disconnected_callback](#function-override-peer-disconnected-callback)**(P2PPeerCallback callback)<br>Overrides the peer disconnected callback with the provided function pointer.  |
+| void | **[override_topic_subscribed_callback](#function-override-topic-subscribed-callback)**(P2PTopicCallback callback)<br>Overrides the topic subscribed callback with the provided function pointer.  |
+| void | **[override_topic_unsubscribed_callback](#function-override-topic-unsubscribed-callback)**(P2PTopicCallback callback)<br>Overrides the topic unsubscribed callback with the provided function pointer.  |
+| void | **[override_connected_callback](#function-override-connected-callback)**(P2PVoidCallback callback)<br>Overrides the connected callback with the provided function pointer.  |
+| void | **[override_disconnected_callback](#function-override-disconnected-callback)**(P2PVoidCallback callback)<br>Overrides the disconnected callback with the provided function pointer.  |
+
+### Public Functions Documentation
+
+#### function get_singleton
+
+```cpp
+static inline Network & get_singleton()
+```
+
+Gets the singleton instance of the [Network](#p2pnetwork) class. 
+
+**Return**: The singleton instance. 
+
+#### function Network
+
+```cpp
+inline Network(
+    std::string_view listenAddress =default_listen_address,
+    std::string_view discoveryTopic =default_discovery_topic,
+    const Key & identityKey ={},
+    delegate_function< void()> do_on_connected =nullptr,
+    std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60),
+    bool verbose =false
+) =default
+```
+
+Constructor that initializes the P2P network connection. 
+
+**Parameters**: 
+
+  * **listenAddress** The multiaddress we should listen for connections on. 
+  * **discoveryTopic** The discovery topic for network initialization. 
+  * **identityKey** The identity key for network initialization. 
+  * **do_on_connected** Callback function to register in on_connected before initializing the connection 
+  * **connectionTimeout** The time to wait for a connection before giving up. 
+  * **verbose** Flag indicating if the GO library should spew some more verbose messages. 
+
+
+#### function Network
+
+```cpp
+inline Network(
+    bool dontInit
+)
+```
+
+Constructor for not automatically initializing the network. 
+
+**Parameters**: 
+
+  * **dontInit** Placeholder argument to differentiate from the other constructor. 
+
+
+#### function ~Network
+
+```cpp
+inline ~Network()
+```
+
+Destructor. 
+
+#### function Network
+
+```cpp
+Network(
+    const Network & 
+) =delete
+```
+
+Copy constructor (deleted). 
+
+#### function Network
+
+```cpp
+Network(
+    Network && 
+) =delete
+```
+
+Move constructor (deleted). 
+
+#### function initialize
+
+```cpp
+inline void initialize(
+    std::string_view listenAddress =default_listen_address,
+    std::string_view discoveryTopic =default_discovery_topic,
+    const Key & identityKey ={},
+    std::chrono::milliseconds connectionTimeout =std::chrono::seconds(60),
+    bool verbose =false
+) =default
+```
+
+Initializes the P2P network connection. 
+
+**Parameters**: 
+
+  * **listenAddress** The multiaddress we should listen for connections on. 
+  * **discoveryTopic** The discovery topic for network initialization. 
+  * **identityKey** The identity key for network initialization. 
+  * **connectionTimeout** The time to wait for a connection before giving up. 
+  * **verbose** Flag indicating if the GO library should spew some more verbose messages. 
+
+
+#### function shutdown
+
+```cpp
+inline void shutdown()
+```
+
+Shuts down the network connection. 
+
+#### function local_id
+
+```cpp
+inline PeerID local_id() const
+```
+
+Gets the local hashed ID for the P2P network. 
 
 **Return**: The local hashed ID. 
 
-**Note**: This pointer is heap allocated and must be freed by the caller! 
-
-This function returns the local hashed ID for P2P network by calling the corresponding Go function.
-
-
-### function p2p_subscribe_to_topic
+#### function subscribe_to_topic
 
 ```cpp
-P2PTopic p2p_subscribe_to_topic(
-    const char * name
+inline Topic subscribe_to_topic(
+    std::string_view name
 )
 ```
 
@@ -453,403 +613,587 @@ Subscribes to a topic with the provided name.
 
 **Parameters**: 
 
-  * **name** The name of the topic. 
+  * **name** The name of the topic to subscribe to. 
 
 
-**Return**: The subscribed P2P topic ID. 
+**Return**: The [Topic](#p2ptopic) object representing the subscribed topic. 
 
-This function subscribes to a topic with the provided name by calling the corresponding Go function.
-
-
-### function p2p_subscribe_to_topicn
+#### function broadcast_message
 
 ```cpp
-P2PTopic p2p_subscribe_to_topicn(
-    const char * name,
-    int nameSize
-)
+inline bool broadcast_message(
+    std::string_view message,
+    Topic topic
+) const
 ```
 
-Subscribes to a topic with the provided name limiting the string's size. 
-
-**Parameters**: 
-
-  * **name** The name of the topic. 
-  * **nameSize** The size of the name. 
-
-
-**Return**: The subscribed P2P Topic ID. 
-
-This function subscribes to a topic with the provided name and size by calling the corresponding Go function.
-
-
-### function p2p_find_topic
-
-```cpp
-P2PTopic p2p_find_topic(
-    const char * name
-)
-```
-
-Finds a topic with the provided name. 
-
-**Parameters**: 
-
-  * **name** The name of the topic. 
-
-
-**Return**: The found P2P Topic ID. 
-
-This function finds a topic with the provided name by calling the corresponding Go function.
-
-
-### function p2p_find_topicn
-
-```cpp
-P2PTopic p2p_find_topicn(
-    const char * name,
-    int nameSize
-)
-```
-
-Finds a topic with the provided name limiting the string's size. 
-
-**Parameters**: 
-
-  * **name** The name of the topic. 
-  * **nameSize** The size of the name. 
-
-
-**Return**: The found P2P Topic ID. 
-
-This function finds a topic with the provided name and size by calling the corresponding Go function.
-
-
-### function p2p_topic_name
-
-```cpp
-char * p2p_topic_name(
-    P2PTopic topicID
-)
-```
-
-Returns the name of the specified P2P topic. 
-
-**Parameters**: 
-
-  * **topicID** The P2P Topic ID. 
-
-
-**Return**: The name of the P2P topic. 
-
-**Note**: The returned string is heap generated and must be freed by the caller 
-
-This function returns the name of the specified P2P topic by calling the corresponding Go function.
-
-
-### function p2p_leave_topic
-
-```cpp
-bool p2p_leave_topic(
-    P2PTopic id
-)
-```
-
-Leaves the specified P2P topic. 
-
-**Parameters**: 
-
-  * **topicID** The P2P topic ID to leave. 
-
-
-**Return**: True if successfully left the topic, false otherwise. 
-
-This function leaves the specified P2P topic by calling the corresponding Go function.
-
-
-### function p2p_broadcast_message
-
-```cpp
-bool p2p_broadcast_message(
-    const char * message,
-    P2PTopic topicID
-)
-```
-
-Broadcasts a message to the specified P2P topic with the provided message. 
+Broadcasts a message to a topic. 
 
 **Parameters**: 
 
   * **message** The message to broadcast. 
-  * **topicID** The P2P topic ID to broadcast the message to. 
+  * **topic** The [Topic](#p2ptopic) object representing the target topic. 
 
 
 **Return**: True if the message was successfully broadcasted, false otherwise. 
 
-This function broadcasts a message to the specified P2P topic with the provided message by calling the corresponding Go function.
-
-
-### function p2p_broadcast_messagen
+#### function broadcast_message
 
 ```cpp
-bool p2p_broadcast_messagen(
-    const char * message,
-    int messageSize,
-    P2PTopic topicID
-)
+inline bool broadcast_message(
+    std::string_view message
+) const
 ```
 
-Broadcasts a message to the specified P2P topic with the provided message limited to size. 
+Broadcasts a message to the default topic. 
 
 **Parameters**: 
 
   * **message** The message to broadcast. 
-  * **messageSize** The size of the message. 
-  * **topicID** The P2P topic ID to broadcast the message to. 
 
 
 **Return**: True if the message was successfully broadcasted, false otherwise. 
 
-This function broadcasts a message to the specified P2P topic with the provided message and size by calling the corresponding Go function.
-
-
-### function p2p_set_message_callback
+#### function broadcast_message
 
 ```cpp
-void p2p_set_message_callback(
+inline bool broadcast_message(
+    std::span< std::byte > message,
+    Topic topic
+) const
+```
+
+Broadcasts a byte-span message to a topic. 
+
+**Parameters**: 
+
+  * **message** The byte-span message to broadcast. 
+  * **topic** The [Topic](#p2ptopic) object representing the target topic. 
+
+
+**Return**: True if the message was successfully broadcasted, false otherwise. 
+
+#### function broadcast_message
+
+```cpp
+inline bool broadcast_message(
+    std::span< std::byte > message
+) const
+```
+
+Broadcasts a byte-span message to the default topic. 
+
+**Parameters**: 
+
+  * **message** The byte-span message to broadcast. 
+
+
+**Return**: True if the message was successfully broadcasted, false otherwise. 
+
+
+### Public Attributes Documentation
+
+#### variable defaultTopic
+
+```cpp
+Topic defaultTopic;
+```
+
+the default topic that the network originally joined 
+
+#### variable on_message
+
+```cpp
+delegate< void(struct Message &)> on_message;
+```
+
+
+#### variable on_peer_connected
+
+```cpp
+delegate< void(PeerID::view)> on_peer_connected;
+```
+
+
+#### variable on_peer_disconnected
+
+```cpp
+delegate< void(PeerID::view)> on_peer_disconnected;
+```
+
+
+#### variable on_topic_subscribed
+
+```cpp
+delegate< void(Topic)> on_topic_subscribed;
+```
+
+
+#### variable on_topic_unsubscribed
+
+```cpp
+delegate< void(Topic)> on_topic_unsubscribed;
+```
+
+
+#### variable on_connected
+
+```cpp
+delegate< void()> on_connected;
+```
+
+
+#### variable on_disconnected
+
+```cpp
+delegate< void()> on_disconnected;
+```
+
+
+
+### Protected Functions Documentation
+
+#### function override_message_callback
+
+```cpp
+inline void override_message_callback(
     P2PMsgCallback callback
 )
 ```
 
-Sets the message callback function for P2P network. 
+Overrides the message callback with the provided function pointer. 
 
 **Parameters**: 
 
-  * **callback** The message callback function to set. 
+  * **callback** The function pointer to the message callback. 
 
 
-**Note**: the data passed to the callback is freed as soon as this returns... if you need it to stick around longer you must copy it! 
-
-This function sets the message callback function for P2P network. It bridges the provided callback function from C to Go.
-
-
-### function p2p_set_peer_connected_callback
+#### function override_peer_connected_callback
 
 ```cpp
-void p2p_set_peer_connected_callback(
+inline void override_peer_connected_callback(
     P2PPeerCallback callback
 )
 ```
 
-Sets the peer connected callback function for P2P network. 
+Overrides the peer connected callback with the provided function pointer. 
 
 **Parameters**: 
 
-  * **callback** The peer connected callback function to set. 
+  * **callback** The function pointer to the peer connected callback. 
 
 
-**Note**: the data passed to the callback is freed as soon as this returns... if you need it to stick around longer you must copy it! 
-
-This function sets the peer connected callback function for P2P network. It bridges the provided callback function from C to Go.
-
-
-### function p2p_set_peer_disconnected_callback
+#### function override_peer_disconnected_callback
 
 ```cpp
-void p2p_set_peer_disconnected_callback(
+inline void override_peer_disconnected_callback(
     P2PPeerCallback callback
 )
 ```
 
-Sets the peer disconnected callback function for P2P network. 
+Overrides the peer disconnected callback with the provided function pointer. 
 
 **Parameters**: 
 
-  * **callback** The peer disconnected callback function to set. 
+  * **callback** The function pointer to the peer disconnected callback. 
 
 
-**Note**: the data passed to the callback is freed as soon as this returns... if you need it to stick around longer you must copy it! 
-
-This function sets the peer disconnected callback function for P2P network. It bridges the provided callback function from C to Go.
-
-
-### function p2p_set_topic_subscribed_callback
+#### function override_topic_subscribed_callback
 
 ```cpp
-void p2p_set_topic_subscribed_callback(
+inline void override_topic_subscribed_callback(
     P2PTopicCallback callback
 )
 ```
 
-Sets the topic subscribed callback function for P2P network. 
+Overrides the topic subscribed callback with the provided function pointer. 
 
 **Parameters**: 
 
-  * **callback** The topic subscribed callback function to set. 
+  * **callback** The function pointer to the topic subscribed callback. 
 
 
-This function sets the topic subscribed callback function for P2P network. It bridges the provided callback function from C to Go.
-
-
-### function p2p_set_topic_unsubscribed_callback
+#### function override_topic_unsubscribed_callback
 
 ```cpp
-void p2p_set_topic_unsubscribed_callback(
+inline void override_topic_unsubscribed_callback(
     P2PTopicCallback callback
 )
 ```
 
-Sets the topic unsubscribed callback function for P2P network. 
+Overrides the topic unsubscribed callback with the provided function pointer. 
 
 **Parameters**: 
 
-  * **callback** The topic unsubscribed callback function to set. 
+  * **callback** The function pointer to the topic unsubscribed callback. 
 
 
-This function sets the topic unsubscribed callback function for P2P network. It bridges the provided callback function from C to Go.
-
-
-### function p2p_set_connected_callback
+#### function override_connected_callback
 
 ```cpp
-void p2p_set_connected_callback(
+inline void override_connected_callback(
     P2PVoidCallback callback
 )
 ```
 
-Sets the connected callback function for P2P network. 
+Overrides the connected callback with the provided function pointer. 
 
 **Parameters**: 
 
-  * **callback** The connected callback function to set. 
+  * **callback** The function pointer to the connected callback. 
 
 
-This function sets the connected callback function for P2P network. It bridges the provided callback function from C to Go.
-
-
-### function p2p_set_disconnected_callback
+#### function override_disconnected_callback
 
 ```cpp
-void p2p_set_disconnected_callback(
+inline void override_disconnected_callback(
     P2PVoidCallback callback
 )
 ```
 
-Sets the disconnected callback function for P2P network. 
+Overrides the disconnected callback with the provided function pointer. 
 
 **Parameters**: 
 
-  * **callback** The disconnected callback function to set. 
+  * **callback** The function pointer to the disconnected callback. 
 
 
-This function sets the disconnected callback function for P2P network. It bridges the provided callback function from C to Go.
+## p2p::Message
 
 
+
+Represents a P2P message. 
+
+
+
+
+Inherits from [P2PMessage](Classes/structP2PMessage.md)
+
+### Public Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| PeerID::view | **[sender](#function-sender)**()<br>Gets the sender of the message.  |
+| std::string_view | **[data_string](#function-data-string)**()<br>Gets the message data as a string view.  |
+| std::span< std::byte > | **[data](#function-data)**()<br>Gets the message data as a byte span.  |
+| bool | **[is_local](#function-is-local)**()<br>Checks if the message was sent by the local node.  |
+
+### Additional inherited members
+
+**Public Attributes inherited from [P2PMessage](Classes/structP2PMessage.md)**
+
+|                | Name           |
+| -------------- | -------------- |
+| char * | **[from](Classes/structP2PMessage.md#variable-from)** <br>???  |
+| char * | **[seqno](Classes/structP2PMessage.md#variable-seqno)** <br>The sequence number of the message.  |
+| char * | **[topic](Classes/structP2PMessage.md#variable-topic)** <br>The topic of the message.  |
+| char * | **[signature](Classes/structP2PMessage.md#variable-signature)** <br>???  |
+| char * | **[key](Classes/structP2PMessage.md#variable-key)** <br>The key of the message.  |
+| char * | **[id](Classes/structP2PMessage.md#variable-id)** <br>The ID of the message.  |
+| char * | **[received_from](Classes/structP2PMessage.md#variable-received-from)** <br>The sender of the message.  |
+
+
+### Public Functions Documentation
+
+#### function sender
+
+```cpp
+inline PeerID::view sender()
+```
+
+Gets the sender of the message. 
+
+**Return**: The sender's ID. 
+
+#### function data_string
+
+```cpp
+inline std::string_view data_string()
+```
+
+Gets the message data as a string view. 
+
+**Return**: The message data as a string view. 
+
+#### function data
+
+```cpp
+inline std::span< std::byte > data()
+```
+
+Gets the message data as a byte span. 
+
+**Return**: The message data as a byte span. 
+
+#### function is_local
+
+```cpp
+inline bool is_local()
+```
+
+Checks if the message was sent by the local node. 
+
+**Return**: True if the message was sent by the local node, false otherwise. 
 
 
 ## Source code
 
 ```cpp
-#ifndef SIMPLE_P2P_NETWORKING_H
-#define SIMPLE_P2P_NETWORKING_H
+#ifndef SIMPLE_P2P_NETWORKING_HPP
+#define SIMPLE_P2P_NETWORKING_HPP
 
-#ifdef __cplusplus
-extern "C" {
-#else
-    #include <stdbool.h>
+#include "delegate.hpp"
+
+#include <string_view>
+#include <span>
+#include <iostream>
+#include <vector>
+#include <optional>
+#include <chrono>
+
+
+namespace p2p {
+    #include "simplep2p.h"
+
+    struct PeerID: public std::string {
+        using std::string::string;
+        using std::string::operator=;
+        PeerID(const std::string& o) : std::string(o) {}
+        PeerID(std::string&& o) : std::string(std::move(o)) {}
+        PeerID(const PeerID&) = default;
+        PeerID(PeerID&&) = default;
+        PeerID& operator=(const PeerID&) = default;
+        PeerID& operator=(PeerID&&) = default;
+
+        using view = std::string_view;
+    };
+
+    constexpr bool do_not_initialize = false;
+
+    constexpr std::string_view default_listen_address = "/ip4/0.0.0.0/udp/0/quic-v1";
+
+    constexpr std::string_view default_discovery_topic = "simpleP2P";
+
+    class Key {
+        std::vector<std::byte> data;
+
+        static void freeBase(P2PKey& base) { free((void*)base.data); base.data = nullptr; base.size = 0; }
+    public:
+        Key() = default;
+
+        Key(P2PKey&& o) : data((std::byte*)o.data, ((std::byte*)o.data) + o.size) { freeBase(o); }
+
+        Key(const Key&) = default;
+
+        Key(Key&&) = default;
+
+        Key& operator=(P2PKey&& o) { data = std::vector<std::byte>((std::byte*)o.data, ((std::byte*)o.data) + o.size); freeBase(o); return *this; }
+
+        Key& operator=(const Key&) = default;
+
+        Key& operator=(Key&&) = default;
+
+        operator P2PKey() { return {(char*)data.data(), (int)data.size()}; }
+
+        operator P2PKey() const { return {(char*)data.data(), (int)data.size()}; }
+
+        std::ostream& save(std::ostream& out) const {
+            auto size = data.size();
+            out.write(reinterpret_cast<char*>(&size), sizeof(size));
+            out.write((char*)(data.data()), size);
+            return out;
+        }
+
+        std::istream& load(std::istream& in) {
+            auto size = data.size();
+            in.read(reinterpret_cast<char*>(&size), sizeof(size));
+            data.resize(size);
+            in.read(reinterpret_cast<char*>(data.data()), size);
+            return in;
+        }
+
+        static Key generate() { return p2p_generate_key(); }
+    };
+
+    struct Topic {
+        P2PTopic id;
+
+        static Topic find(std::string_view name) { return { p2p_find_topicn(name.data(), name.size()) }; }
+
+        bool valid() const { return id >= 0; }
+        operator bool() const { return valid(); }
+
+        std::string name() const {
+            auto raw = p2p_topic_name(id);
+            std::string out = raw;
+            free((char*)raw);
+            return out;
+        }
+
+        bool leave() { return p2p_leave_topic(id); }
+    };
+
+    class Network {
+        static Network* singleton;
+    public:
+        static Network& get_singleton() { return *singleton; }
+
+        Topic defaultTopic;
+
+        // Multicast delegates representing the different network events
+        delegate<void(struct Message&)> on_message;
+        delegate<void(PeerID::view)> on_peer_connected; // Note: only called for directly connected peers... if you need all peers work at a higher level!
+        delegate<void(PeerID::view)> on_peer_disconnected;
+        delegate<void(Topic)> on_topic_subscribed;
+        delegate<void(Topic)> on_topic_unsubscribed;
+        delegate<void()> on_connected;
+        delegate<void()> on_disconnected;
+
+        Network(
+            std::string_view listenAddress = default_listen_address,
+            std::string_view discoveryTopic = default_discovery_topic,
+            const Key& identityKey = {},
+            delegate_function<void()> do_on_connected = nullptr,
+            std::chrono::milliseconds connectionTimeout = std::chrono::seconds(60),
+            bool verbose = false
+        ) {
+            singleton = this;
+
+            if(do_on_connected != nullptr)
+                on_connected = do_on_connected;
+
+            initialize(listenAddress, discoveryTopic, identityKey, connectionTimeout, verbose);
+        }
+
+        Network(bool dontInit) { singleton = this; }
+
+        ~Network() { shutdown(); }
+
+        Network(const Network&) = delete;
+
+        Network(Network&&) = delete;
+
+        void initialize(
+            std::string_view listenAddress = default_listen_address,
+            std::string_view discoveryTopic = default_discovery_topic,
+            const Key& identityKey = {},
+            std::chrono::milliseconds connectionTimeout = std::chrono::seconds(60),
+            bool verbose = false
+        ) {
+            // Connect the delegates to the callbacks
+            override_message_callback(on_mesage_impl);
+            override_connected_callback(on_connected_impl);
+            override_disconnected_callback(on_disconnected_impl);
+            override_peer_connected_callback(on_peer_connected_impl);
+            override_peer_disconnected_callback(on_peer_disconnected_impl);
+            override_topic_subscribed_callback(on_topic_subscribed_impl);
+            override_topic_unsubscribed_callback(on_topic_unsubscribed_impl);
+
+            // Initialize the GO library!
+            defaultTopic = { p2p_initialize({
+                .listenAddress = listenAddress.data(),
+                .listenAddressSize = (long long)listenAddress.size(),
+                .discoveryTopic = discoveryTopic.data(),
+                .discoveryTopicSize = (long long)discoveryTopic.size(),
+                .identity = identityKey,
+                .connectionTimeout = std::chrono::duration_cast<std::chrono::duration<double>>(connectionTimeout).count(),
+                .verbose = verbose
+            })};
+        }
+
+        void shutdown() { p2p_shutdown(); }
+
+        PeerID local_id() const {
+            auto raw = p2p_local_id();
+            std::string out = raw;
+            free((char*)raw);
+            return out;
+        }
+
+        Topic subscribe_to_topic(std::string_view name) { return { p2p_subscribe_to_topicn(name.data(), name.size()) }; }
+
+        bool broadcast_message(std::string_view message, Topic topic) const { return p2p_broadcast_messagen(message.data(), message.size(), topic.id); }
+
+        bool broadcast_message(std::string_view message) const { return broadcast_message(message, defaultTopic); }
+
+        bool broadcast_message(std::span<std::byte> message, Topic topic) const { return p2p_broadcast_messagen((char*)message.data(), message.size(), topic.id); }
+
+        bool broadcast_message(std::span<std::byte> message) const { return broadcast_message(message, defaultTopic); }
+
+    protected:
+        void override_message_callback(P2PMsgCallback callback) { p2p_set_message_callback(callback); }
+
+        void override_peer_connected_callback(P2PPeerCallback callback) { p2p_set_peer_connected_callback(callback); }
+
+        void override_peer_disconnected_callback(P2PPeerCallback callback) { p2p_set_peer_disconnected_callback(callback); }
+
+        void override_topic_subscribed_callback(P2PTopicCallback callback) { p2p_set_topic_subscribed_callback(callback); }
+
+        void override_topic_unsubscribed_callback(P2PTopicCallback callback) { p2p_set_topic_unsubscribed_callback(callback); }
+
+        void override_connected_callback(P2PVoidCallback callback) { p2p_set_connected_callback(callback); }
+
+        void override_disconnected_callback(P2PVoidCallback callback) { p2p_set_disconnected_callback(callback); }
+
+    private:
+        static bool on_mesage_impl(P2PMessage* msg) {
+            if(!get_singleton().on_message.empty())
+                get_singleton().on_message(*reinterpret_cast<struct Message*>(msg));
+            return true; // Go should never panic!
+        }
+
+        static bool on_peer_connected_impl(char* peerID) {
+            if(!get_singleton().on_peer_connected.empty())
+                get_singleton().on_peer_connected(peerID);
+            return true; // Go should never panic!
+        }
+
+        static bool on_peer_disconnected_impl(char* peerID) {
+            if(!get_singleton().on_peer_disconnected.empty())
+                get_singleton().on_peer_disconnected(peerID);
+            return true; // Go should never panic!
+        }
+
+        static bool on_topic_subscribed_impl(P2PTopic topicID) {
+            if(!get_singleton().on_topic_subscribed.empty())
+                get_singleton().on_topic_subscribed({topicID});
+            return true; // Go should never panic!
+        }
+
+        static bool on_topic_unsubscribed_impl(P2PTopic topicID) {
+            if(!get_singleton().on_topic_unsubscribed.empty())
+                get_singleton().on_topic_unsubscribed({topicID});
+            return true; // Go should never panic!
+        }
+
+        static bool on_connected_impl() {
+            if(!get_singleton().on_connected.empty())
+                get_singleton().on_connected();
+            return true; // Go should never panic!
+        }
+
+        static bool on_disconnected_impl() {
+            if(!get_singleton().on_disconnected.empty())
+                get_singleton().on_disconnected();
+            return true; // Go should never panic!
+        }
+    };
+
+#ifdef SIMPLE_P2P_IMPLEMENTATION
+    Network* Network::singleton = nullptr;
 #endif
 
-typedef struct {
-    char* from;             
-    char* data;             
-    char* seqno;            
-    char* topic;            
-    char* signature;        
-    char* key;              
-    char* id;               
-    char* received_from;    
-} P2PMessage;
+    struct Message: private P2PMessage {
+        PeerID::view sender() { return received_from; }
 
-typedef int P2PTopic;
+        std::string_view data_string() { return P2PMessage::data; }
 
+        std::span<std::byte> data() { auto view = data_string(); return { (std::byte*)view.data(), view.size() }; }
 
-// Definitions of the callback types used by the callback functions
-typedef bool (*P2PMsgCallback)(P2PMessage*);
-typedef bool (*P2PVoidCallback)();
-typedef bool (*P2PPeerCallback)(char*);
-typedef bool (*P2PTopicCallback)(P2PTopic);
+        bool is_local() { return Network::get_singleton().local_id() == sender(); }
+    };
+}
 
-
-typedef struct {
-    char* data;
-    int size;
-} P2PKey;
-
-
-P2PKey p2p_generate_key();
-
-P2PKey p2p_null_key();
-
-
-typedef struct {
-    const char* listenAddress;          
-    long long listenAddressSize;        
-    const char* discoveryTopic;         
-    long long discoveryTopicSize;       
-    P2PKey identity;                    
-    double connectionTimeout;           
-    bool verbose;                       
-} P2PInitializationArguments;
-
-P2PInitializationArguments p2p_default_initialize_args();
-
-P2PInitializationArguments p2p_initialize_args_from_strings(const char* listenAddress, const char* discoveryTopic, P2PKey identity, double connectionTimeout, bool verbose);
-
-P2PTopic p2p_initialize(P2PInitializationArguments args);
-
-void p2p_shutdown();
-
-char* p2p_local_id();
-
-P2PTopic p2p_subscribe_to_topic(const char* name);
-
-P2PTopic p2p_subscribe_to_topicn(const char* name, int nameSize);
-
-P2PTopic p2p_find_topic(const char* name);
-
-P2PTopic p2p_find_topicn(const char* name, int nameSize);
-
-char* p2p_topic_name(P2PTopic topicID);
-
-bool p2p_leave_topic(P2PTopic id);
-
-bool p2p_broadcast_message(const char* message, P2PTopic topicID);
-
-bool p2p_broadcast_messagen(const char* message, int messageSize, P2PTopic topicID);
-
-
-
-// Callback Setters
-
-
-
-void p2p_set_message_callback(P2PMsgCallback callback);
-
-void p2p_set_peer_connected_callback(P2PPeerCallback callback);
-
-void p2p_set_peer_disconnected_callback(P2PPeerCallback callback);
-
-void p2p_set_topic_subscribed_callback(P2PTopicCallback callback);
-
-void p2p_set_topic_unsubscribed_callback(P2PTopicCallback callback);
-
-void p2p_set_connected_callback(P2PVoidCallback callback);
-
-void p2p_set_disconnected_callback(P2PVoidCallback callback);
-
-#ifdef __cplusplus
-} // extern "C"
-#endif
-
-#endif // SIMPLE_P2P_NETWORKING_H
+#endif // SIMPLE_P2P_NETWORKING_HPP
 ```
+
