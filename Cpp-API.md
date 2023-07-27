@@ -55,7 +55,7 @@ Default discovery topic used for network initialization.
 Alias equating a [PeerID]() and a string. 
 
 
-`#include <simplep2p.hpp>`
+
 
 Inherits from std::string
 
@@ -148,7 +148,7 @@ PeerID & operator=(
 Represents a P2P cryptographic private key. 
 
 
-`#include <simplep2p.hpp>`
+
 
 ### Public Functions
 
@@ -345,7 +345,7 @@ Generates a new P2P key.
 Represents a P2P topic. 
 
 
-`#include <simplep2p.hpp>`
+
 
 ### Public Functions
 
@@ -434,7 +434,7 @@ P2PTopic id;
 Represents the P2P network. 
 
 
-`#include <simplep2p.hpp>`
+
 
 ### Public Functions
 
@@ -862,7 +862,7 @@ delegate< void()> on_disconnected;
 Represents a P2P message. 
 
 
-`#include <simplep2p.hpp>`
+
 
 Inherits from [P2PMessage](Classes/structP2PMessage.md)
 
