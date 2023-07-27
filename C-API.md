@@ -1,3 +1,8 @@
+---
+title: src/simplep2p.h
+
+---
+
 # src/simplep2p.h
 
 
@@ -14,38 +19,38 @@
 
 |                | Name           |
 | -------------- | -------------- |
-| typedef int | **[P2PTopic](Files/simplep2p_8h.md#typedef-p2ptopic)** <br>Alias for the P2P topic.  |
-| typedef bool(*)(P2PMessage *) | **[P2PMsgCallback](Files/simplep2p_8h.md#typedef-p2pmsgcallback)**  |
-| typedef bool(*)() | **[P2PVoidCallback](Files/simplep2p_8h.md#typedef-p2pvoidcallback)**  |
-| typedef bool(*)(char *) | **[P2PPeerCallback](Files/simplep2p_8h.md#typedef-p2ppeercallback)**  |
-| typedef bool(*)(P2PTopic) | **[P2PTopicCallback](Files/simplep2p_8h.md#typedef-p2ptopiccallback)**  |
+| typedef int | **[P2PTopic](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#typedef-p2ptopic)** <br>Alias for the P2P topic.  |
+| typedef bool(*)(P2PMessage *) | **[P2PMsgCallback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#typedef-p2pmsgcallback)**  |
+| typedef bool(*)() | **[P2PVoidCallback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#typedef-p2pvoidcallback)**  |
+| typedef bool(*)(char *) | **[P2PPeerCallback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#typedef-p2ppeercallback)**  |
+| typedef bool(*)(P2PTopic) | **[P2PTopicCallback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#typedef-p2ptopiccallback)**  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| [P2PKey](Classes/structP2PKey.md) | **[p2p_generate_key](Files/simplep2p_8h.md#function-p2p-generate-key)**()<br>Generates a P2P key.  |
-| [P2PKey](Classes/structP2PKey.md) | **[p2p_null_key](Files/simplep2p_8h.md#function-p2p-null-key)**()<br>Returns a null P2P key.  |
-| [P2PInitializationArguments](Classes/structP2PInitializationArguments.md) | **[p2p_default_initialize_args](Files/simplep2p_8h.md#function-p2p-default-initialize-args)**()<br>Returns the default initialization arguments for P2P network.  |
-| [P2PInitializationArguments](Classes/structP2PInitializationArguments.md) | **[p2p_initialize_args_from_strings](Files/simplep2p_8h.md#function-p2p-initialize-args-from-strings)**(const char * listenAddress, const char * discoveryTopic, [P2PKey](Classes/structP2PKey.md) identity, double connectionTimeout, bool verbose)<br>Returns the initialization arguments for P2P network based on provided strings.  |
-| P2PTopic | **[p2p_initialize](Files/simplep2p_8h.md#function-p2p-initialize)**([P2PInitializationArguments](Classes/structP2PInitializationArguments.md) args)<br>Initializes P2P network with the provided arguments.  |
-| void | **[p2p_shutdown](Files/simplep2p_8h.md#function-p2p-shutdown)**()<br>Shuts down P2P network.  |
-| char * | **[p2p_local_id](Files/simplep2p_8h.md#function-p2p-local-id)**()<br>Returns the local hashed ID for P2P network.  |
-| P2PTopic | **[p2p_subscribe_to_topic](Files/simplep2p_8h.md#function-p2p-subscribe-to-topic)**(const char * name)<br>Subscribes to a topic with the provided name.  |
-| P2PTopic | **[p2p_subscribe_to_topicn](Files/simplep2p_8h.md#function-p2p-subscribe-to-topicn)**(const char * name, int nameSize)<br>Subscribes to a topic with the provided name limiting the string's size.  |
-| P2PTopic | **[p2p_find_topic](Files/simplep2p_8h.md#function-p2p-find-topic)**(const char * name)<br>Finds a topic with the provided name.  |
-| P2PTopic | **[p2p_find_topicn](Files/simplep2p_8h.md#function-p2p-find-topicn)**(const char * name, int nameSize)<br>Finds a topic with the provided name limiting the string's size.  |
-| char * | **[p2p_topic_name](Files/simplep2p_8h.md#function-p2p-topic-name)**(P2PTopic topicID)<br>Returns the name of the specified P2P topic.  |
-| bool | **[p2p_leave_topic](Files/simplep2p_8h.md#function-p2p-leave-topic)**(P2PTopic id)<br>Leaves the specified P2P topic.  |
-| bool | **[p2p_broadcast_message](Files/simplep2p_8h.md#function-p2p-broadcast-message)**(const char * message, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message.  |
-| bool | **[p2p_broadcast_messagen](Files/simplep2p_8h.md#function-p2p-broadcast-messagen)**(const char * message, int messageSize, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message limited to size.  |
-| void | **[p2p_set_message_callback](Files/simplep2p_8h.md#function-p2p-set-message-callback)**(P2PMsgCallback callback)<br>Sets the message callback function for P2P network.  |
-| void | **[p2p_set_peer_connected_callback](Files/simplep2p_8h.md#function-p2p-set-peer-connected-callback)**(P2PPeerCallback callback)<br>Sets the peer connected callback function for P2P network.  |
-| void | **[p2p_set_peer_disconnected_callback](Files/simplep2p_8h.md#function-p2p-set-peer-disconnected-callback)**(P2PPeerCallback callback)<br>Sets the peer disconnected callback function for P2P network.  |
-| void | **[p2p_set_topic_subscribed_callback](Files/simplep2p_8h.md#function-p2p-set-topic-subscribed-callback)**(P2PTopicCallback callback)<br>Sets the topic subscribed callback function for P2P network.  |
-| void | **[p2p_set_topic_unsubscribed_callback](Files/simplep2p_8h.md#function-p2p-set-topic-unsubscribed-callback)**(P2PTopicCallback callback)<br>Sets the topic unsubscribed callback function for P2P network.  |
-| void | **[p2p_set_connected_callback](Files/simplep2p_8h.md#function-p2p-set-connected-callback)**(P2PVoidCallback callback)<br>Sets the connected callback function for P2P network.  |
-| void | **[p2p_set_disconnected_callback](Files/simplep2p_8h.md#function-p2p-set-disconnected-callback)**(P2PVoidCallback callback)<br>Sets the disconnected callback function for P2P network.  |
+| [P2PKey](Classes/structP2PKey.md) | **[p2p_generate_key](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-generate-key)**()<br>Generates a P2P key.  |
+| [P2PKey](Classes/structP2PKey.md) | **[p2p_null_key](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-null-key)**()<br>Returns a null P2P key.  |
+| [P2PInitializationArguments](Classes/structP2PInitializationArguments.md) | **[p2p_default_initialize_args](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-default-initialize-args)**()<br>Returns the default initialization arguments for P2P network.  |
+| [P2PInitializationArguments](Classes/structP2PInitializationArguments.md) | **[p2p_initialize_args_from_strings](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-initialize-args-from-strings)**(const char * listenAddress, const char * discoveryTopic, [P2PKey](Classes/structP2PKey.md) identity, double connectionTimeout, bool verbose)<br>Returns the initialization arguments for P2P network based on provided strings.  |
+| P2PTopic | **[p2p_initialize](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-initialize)**([P2PInitializationArguments](Classes/structP2PInitializationArguments.md) args)<br>Initializes P2P network with the provided arguments.  |
+| void | **[p2p_shutdown](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-shutdown)**()<br>Shuts down P2P network.  |
+| char * | **[p2p_local_id](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-local-id)**()<br>Returns the local hashed ID for P2P network.  |
+| P2PTopic | **[p2p_subscribe_to_topic](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-subscribe-to-topic)**(const char * name)<br>Subscribes to a topic with the provided name.  |
+| P2PTopic | **[p2p_subscribe_to_topicn](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-subscribe-to-topicn)**(const char * name, int nameSize)<br>Subscribes to a topic with the provided name limiting the string's size.  |
+| P2PTopic | **[p2p_find_topic](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-find-topic)**(const char * name)<br>Finds a topic with the provided name.  |
+| P2PTopic | **[p2p_find_topicn](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-find-topicn)**(const char * name, int nameSize)<br>Finds a topic with the provided name limiting the string's size.  |
+| char * | **[p2p_topic_name](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-topic-name)**(P2PTopic topicID)<br>Returns the name of the specified P2P topic.  |
+| bool | **[p2p_leave_topic](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-leave-topic)**(P2PTopic id)<br>Leaves the specified P2P topic.  |
+| bool | **[p2p_broadcast_message](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-broadcast-message)**(const char * message, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message.  |
+| bool | **[p2p_broadcast_messagen](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-broadcast-messagen)**(const char * message, int messageSize, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message limited to size.  |
+| void | **[p2p_set_message_callback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-set-message-callback)**(P2PMsgCallback callback)<br>Sets the message callback function for P2P network.  |
+| void | **[p2p_set_peer_connected_callback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-set-peer-connected-callback)**(P2PPeerCallback callback)<br>Sets the peer connected callback function for P2P network.  |
+| void | **[p2p_set_peer_disconnected_callback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-set-peer-disconnected-callback)**(P2PPeerCallback callback)<br>Sets the peer disconnected callback function for P2P network.  |
+| void | **[p2p_set_topic_subscribed_callback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-set-topic-subscribed-callback)**(P2PTopicCallback callback)<br>Sets the topic subscribed callback function for P2P network.  |
+| void | **[p2p_set_topic_unsubscribed_callback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-set-topic-unsubscribed-callback)**(P2PTopicCallback callback)<br>Sets the topic unsubscribed callback function for P2P network.  |
+| void | **[p2p_set_connected_callback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-set-connected-callback)**(P2PVoidCallback callback)<br>Sets the connected callback function for P2P network.  |
+| void | **[p2p_set_disconnected_callback](https://github.com/joshuadahlunr/simpleP2P/wiki/C-API#function-p2p-set-disconnected-callback)**(P2PVoidCallback callback)<br>Sets the disconnected callback function for P2P network.  |
 
 ## Types Documentation
 
@@ -615,3 +620,8 @@ void p2p_set_disconnected_callback(P2PVoidCallback callback);
 
 #endif // SIMPLE_P2P_NETWORKING_H
 ```
+
+
+-------------------------------
+
+Updated on 2023-07-26 at 18:27:09 -0700
