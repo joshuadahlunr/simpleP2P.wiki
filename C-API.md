@@ -1,8 +1,3 @@
----
-title: src/simplep2p.h
-
----
-
 # src/simplep2p.h
 
 
@@ -620,8 +615,3 @@ void p2p_set_disconnected_callback(P2PVoidCallback callback);
 
 #endif // SIMPLE_P2P_NETWORKING_H
 ```
-
-
--------------------------------
-
-Updated on 2023-07-26 at 18:27:09 -0700
