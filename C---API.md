@@ -92,7 +92,7 @@ typedef bool(* P2PTopicCallback) (P2PTopic);
 Structure representing a P2P message.  [More...](#detailed-description)
 
 
-`#include <simplep2p.h>`
+
 
 Inherited by [p2p::Message](Classes/structp2p_1_1Message.md)
 
@@ -195,7 +195,7 @@ The sender of the message.
 Structure representing a P2P cryptopgraphic private key.  [More...](#detailed-description)
 
 
-`#include <simplep2p.h>`
+
 
 #### Public Attributes
 
@@ -241,7 +241,7 @@ int size;
 Structure representing the initialization arguments for P2P networking.  [More...](#detailed-description)
 
 
-`#include <simplep2p.h>`
+
 
 #### Public Attributes
 
