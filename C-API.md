@@ -7,9 +7,9 @@
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[P2PMessage](Classes/structP2PMessage.md)** <br>Structure representing a P2P message.  |
-| struct | **[P2PKey](Classes/structP2PKey.md)** <br>Structure representing a P2P cryptopgraphic private key.  |
-| struct | **[P2PInitializationArguments](Classes/structP2PInitializationArguments.md)** <br>Structure representing the initialization arguments for P2P networking.  |
+| struct | **[P2PMessage](#p2pmessage)** <br>Structure representing a P2P message.  |
+| struct | **[P2PKey](#p2pkey)** <br>Structure representing a P2P cryptopgraphic private key.  |
+| struct | **[P2PInitializationArguments](#p2pinitializationarguments)** <br>Structure representing the initialization arguments for P2P networking.  |
 
 ## Types
 
@@ -25,28 +25,28 @@
 
 |                | Name           |
 | -------------- | -------------- |
-| [P2PKey](Classes/structP2PKey.md) | **[p2p_generate_key](#function-p2p-generate-key)**()<br>Generates a P2P key.  |
-| [P2PKey](Classes/structP2PKey.md) | **[p2p_null_key](#function-p2p-null-key)**()<br>Returns a null P2P key.  |
-| [P2PInitializationArguments](Classes/structP2PInitializationArguments.md) | **[p2p_default_initialize_args](#function-p2p-default-initialize-args)**()<br>Returns the default initialization arguments for P2P network.  |
-| [P2PInitializationArguments](Classes/structP2PInitializationArguments.md) | **[p2p_initialize_args_from_strings](#function-p2p-initialize-args-from-strings)**(const char * listenAddress, const char * discoveryTopic, [P2PKey](Classes/structP2PKey.md) identity, double connectionTimeout, bool verbose)<br>Returns the initialization arguments for P2P network based on provided strings.  |
-| P2PTopic | **[p2p_initialize](#function-p2p-initialize)**([P2PInitializationArguments](Classes/structP2PInitializationArguments.md) args)<br>Initializes P2P network with the provided arguments.  |
-| void | **[p2p_shutdown](#function-p2p-shutdown)**()<br>Shuts down P2P network.  |
-| char * | **[p2p_local_id](#function-p2p-local-id)**()<br>Returns the local hashed ID for P2P network.  |
-| P2PTopic | **[p2p_subscribe_to_topic](#function-p2p-subscribe-to-topic)**(const char * name)<br>Subscribes to a topic with the provided name.  |
-| P2PTopic | **[p2p_subscribe_to_topicn](#function-p2p-subscribe-to-topicn)**(const char * name, int nameSize)<br>Subscribes to a topic with the provided name limiting the string's size.  |
-| P2PTopic | **[p2p_find_topic](#function-p2p-find-topic)**(const char * name)<br>Finds a topic with the provided name.  |
-| P2PTopic | **[p2p_find_topicn](#function-p2p-find-topicn)**(const char * name, int nameSize)<br>Finds a topic with the provided name limiting the string's size.  |
-| char * | **[p2p_topic_name](#function-p2p-topic-name)**(P2PTopic topicID)<br>Returns the name of the specified P2P topic.  |
-| bool | **[p2p_leave_topic](#function-p2p-leave-topic)**(P2PTopic id)<br>Leaves the specified P2P topic.  |
-| bool | **[p2p_broadcast_message](#function-p2p-broadcast-message)**(const char * message, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message.  |
-| bool | **[p2p_broadcast_messagen](#function-p2p-broadcast-messagen)**(const char * message, int messageSize, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message limited to size.  |
-| void | **[p2p_set_message_callback](#function-p2p-set-message-callback)**(P2PMsgCallback callback)<br>Sets the message callback function for P2P network.  |
-| void | **[p2p_set_peer_connected_callback](#function-p2p-set-peer-connected-callback)**(P2PPeerCallback callback)<br>Sets the peer connected callback function for P2P network.  |
-| void | **[p2p_set_peer_disconnected_callback](#function-p2p-set-peer-disconnected-callback)**(P2PPeerCallback callback)<br>Sets the peer disconnected callback function for P2P network.  |
-| void | **[p2p_set_topic_subscribed_callback](#function-p2p-set-topic-subscribed-callback)**(P2PTopicCallback callback)<br>Sets the topic subscribed callback function for P2P network.  |
-| void | **[p2p_set_topic_unsubscribed_callback](#function-p2p-set-topic-unsubscribed-callback)**(P2PTopicCallback callback)<br>Sets the topic unsubscribed callback function for P2P network.  |
-| void | **[p2p_set_connected_callback](#function-p2p-set-connected-callback)**(P2PVoidCallback callback)<br>Sets the connected callback function for P2P network.  |
-| void | **[p2p_set_disconnected_callback](#function-p2p-set-disconnected-callback)**(P2PVoidCallback callback)<br>Sets the disconnected callback function for P2P network.  |
+| [P2PKey](#p2pkey) | **[p2p_generate_key](#function-p2p_generate_key)**()<br>Generates a P2P key.  |
+| [P2PKey](#p2pkey) | **[p2p_null_key](#function-p2p_null_key)**()<br>Returns a null P2P key.  |
+| [P2PInitializationArguments](#p2pinitializationarguments) | **[p2p_default_initialize_args](#function-p2p_default_initialize_args)**()<br>Returns the default initialization arguments for P2P network.  |
+| [P2PInitializationArguments](#p2pinitializationarguments) | **[p2p_initialize_args_from_strings](#function-p2p_initialize_args_from_strings)**(const char * listenAddress, const char * discoveryTopic, [P2PKey](#p2pkey) identity, double connectionTimeout, bool verbose)<br>Returns the initialization arguments for P2P network based on provided strings.  |
+| P2PTopic | **[p2p_initialize](#function-p2p_initialize)**([P2PInitializationArguments](#p2pinitializationarguments) args)<br>Initializes P2P network with the provided arguments.  |
+| void | **[p2p_shutdown](#function-p2p_shutdown)**()<br>Shuts down P2P network.  |
+| char * | **[p2p_local_id](#function-p2p_local_id)**()<br>Returns the local hashed ID for P2P network.  |
+| P2PTopic | **[p2p_subscribe_to_topic](#function-p2p_subscribe_to_topic)**(const char * name)<br>Subscribes to a topic with the provided name.  |
+| P2PTopic | **[p2p_subscribe_to_topicn](#function-p2p_subscribe_to_topicn)**(const char * name, int nameSize)<br>Subscribes to a topic with the provided name limiting the string's size.  |
+| P2PTopic | **[p2p_find_topic](#function-p2p_find_topic)**(const char * name)<br>Finds a topic with the provided name.  |
+| P2PTopic | **[p2p_find_topicn](#function-p2p_find_topicn)**(const char * name, int nameSize)<br>Finds a topic with the provided name limiting the string's size.  |
+| char * | **[p2p_topic_name](#function-p2p_topic_name)**(P2PTopic topicID)<br>Returns the name of the specified P2P topic.  |
+| bool | **[p2p_leave_topic](#function-p2p_leave_topic)**(P2PTopic id)<br>Leaves the specified P2P topic.  |
+| bool | **[p2p_broadcast_message](#function-p2p_broadcast_message)**(const char * message, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message.  |
+| bool | **[p2p_broadcast_messagen](#function-p2p_broadcast_messagen)**(const char * message, int messageSize, P2PTopic topicID)<br>Broadcasts a message to the specified P2P topic with the provided message limited to size.  |
+| void | **[p2p_set_message_callback](#function-p2p_set_message_callback)**(P2PMsgCallback callback)<br>Sets the message callback function for P2P network.  |
+| void | **[p2p_set_peer_connected_callback](#function-p2p_set_peer_connected_callback)**(P2PPeerCallback callback)<br>Sets the peer connected callback function for P2P network.  |
+| void | **[p2p_set_peer_disconnected_callback](#function-p2p_set_peer_disconnected_callback)**(P2PPeerCallback callback)<br>Sets the peer disconnected callback function for P2P network.  |
+| void | **[p2p_set_topic_subscribed_callback](#function-p2p_set_topic_subscribed_callback)**(P2PTopicCallback callback)<br>Sets the topic subscribed callback function for P2P network.  |
+| void | **[p2p_set_topic_unsubscribed_callback](#function-p2p_set_topic_unsubscribed_callback)**(P2PTopicCallback callback)<br>Sets the topic unsubscribed callback function for P2P network.  |
+| void | **[p2p_set_connected_callback](#function-p2p_set_connected_callback)**(P2PVoidCallback callback)<br>Sets the connected callback function for P2P network.  |
+| void | **[p2p_set_disconnected_callback](#function-p2p_set_disconnected_callback)**(P2PVoidCallback callback)<br>Sets the disconnected callback function for P2P network.  |
 
 ## Types Documentation
 
@@ -98,13 +98,13 @@ Structure representing the initialization arguments for P2P networking.  [More..
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[listenAddress](Classes/structP2PInitializationArguments.md#variable-listenaddress)** <br>The listen address.  |
-| long long | **[listenAddressSize](Classes/structP2PInitializationArguments.md#variable-listenaddresssize)** <br>The size of the listen address.  |
-| const char * | **[discoveryTopic](Classes/structP2PInitializationArguments.md#variable-discoverytopic)** <br>The discovery topic.  |
-| long long | **[discoveryTopicSize](Classes/structP2PInitializationArguments.md#variable-discoverytopicsize)** <br>The size of the discovery topic.  |
-| [P2PKey](Classes/structP2PKey.md) | **[identity](Classes/structP2PInitializationArguments.md#variable-identity)** <br>The P2P key identity.  |
-| double | **[connectionTimeout](Classes/structP2PInitializationArguments.md#variable-connectiontimeout)** <br>The time in seconds to try connecting before giving up.  |
-| bool | **[verbose](Classes/structP2PInitializationArguments.md#variable-verbose)** <br>The verbose flag.  |
+| const char * | **[listenAddress](#variable-listenaddress)** <br>The listen address.  |
+| long long | **[listenAddressSize](#variable-listenaddresssize)** <br>The size of the listen address.  |
+| const char * | **[discoveryTopic](#variable-discoverytopic)** <br>The discovery topic.  |
+| long long | **[discoveryTopicSize](#variable-discoverytopicsize)** <br>The size of the discovery topic.  |
+| [P2PKey](#p2pkey) | **[identity](#variable-identity)** <br>The P2P key identity.  |
+| double | **[connectionTimeout](#variable-connectiontimeout)** <br>The time in seconds to try connecting before giving up.  |
+| bool | **[verbose](#variable-verbose)** <br>The verbose flag.  |
 
 #### Detailed Description
 
@@ -187,8 +187,8 @@ Structure representing a P2P cryptopgraphic private key.  [More...](#detailed-de
 
 |                | Name           |
 | -------------- | -------------- |
-| char * | **[data](Classes/structP2PKey.md#variable-data)**  |
-| int | **[size](Classes/structP2PKey.md#variable-size)**  |
+| char * | **[data](#variable-data)**  |
+| int | **[size](#variable-size)**  |
 
 #### Detailed Description
 
@@ -230,14 +230,14 @@ Inherited by [p2p::Message](Classes/structp2p_1_1Message.md)
 
 |                | Name           |
 | -------------- | -------------- |
-| char * | **[from](Classes/structP2PMessage.md#variable-from)** <br>???  |
-| char * | **[data](Classes/structP2PMessage.md#variable-data)** <br>The content of the message.  |
-| char * | **[seqno](Classes/structP2PMessage.md#variable-seqno)** <br>The sequence number of the message.  |
-| char * | **[topic](Classes/structP2PMessage.md#variable-topic)** <br>The topic of the message.  |
-| char * | **[signature](Classes/structP2PMessage.md#variable-signature)** <br>???  |
-| char * | **[key](Classes/structP2PMessage.md#variable-key)** <br>The key of the message.  |
-| char * | **[id](Classes/structP2PMessage.md#variable-id)** <br>The ID of the message.  |
-| char * | **[received_from](Classes/structP2PMessage.md#variable-received-from)** <br>The sender of the message.  |
+| char * | **[from](#variable-from)** <br>???  |
+| char * | **[data](#variable-data)** <br>The content of the message.  |
+| char * | **[seqno](#variable-seqno)** <br>The sequence number of the message.  |
+| char * | **[topic](#variable-topic)** <br>The topic of the message.  |
+| char * | **[signature](#variable-signature)** <br>???  |
+| char * | **[key](#variable-key)** <br>The key of the message.  |
+| char * | **[id](#variable-id)** <br>The ID of the message.  |
+| char * | **[received_from](#variable-received-from)** <br>The sender of the message.  |
 
 #### Detailed Description
 
